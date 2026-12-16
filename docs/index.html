@@ -479,6 +479,46 @@ details[open] summary:after {
   margin: 0 0 24px 24%;
   max-width: 60ch;
 }
+.aimsun-work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px 24%;
+}
+.aimsun-project {
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  border: 1px solid var(--line);
+  padding: clamp(14px, 2vw, 24px);
+}
+.aimsun-project:first-child {
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--accent);
+}
+.aimsun-project h4 {
+  font-size: clamp(21px, 2vw, 28px);
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.aimsun-role {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.jobs .aimsun-project p {
+  margin: 10px 0;
+  font-size: 15px;
+}
+.aimsun-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .jobs small {
   font-size: 16px;
   color: var(--muted);
@@ -588,7 +628,8 @@ footer .lablinks a:last-child {
   .projects {
     gap: 40px 22px;
   }
-  .jobs p {
+  .jobs p,
+  .aimsun-work {
     margin-left: 26%;
   }
 }
@@ -632,8 +673,12 @@ footer .lablinks a:last-child {
     grid-column: 2;
     grid-row: 1/4;
   }
-  .jobs p {
+  .jobs p,
+  .aimsun-work {
     margin-left: 0;
+  }
+  .aimsun-work {
+    grid-template-columns: minmax(0, 1fr);
   }
   .two {
     gap: 32px;
@@ -1880,7 +1925,27 @@ fastest = <strong>min</strong>(times, key=times.get)</code></pre>
 <p>At the Universidade da Coruña, I used Python and SQL to measure bus service reliability from vehicle location records.</p>
 <a href="#experience" id="researchLink">See my experience ↓</a></dialog>
 <dialog id="caseDialog"><div class="caseTop flex"><span class="micro">Project notes　/　MV</span><button aria-label="Close project notes" id="closeCase">×</button></div><div class="caseBody" hidden><h2 id="caseTitle0">Beyond the charging hubs</h2><div class="art"></div><div class="micro">Transport Modelling / DBSCAN · OSRM · GIS</div><h3>Which charging sites matter on a long journey?</h3><p>I grouped high-power charging sites by proximity, then checked which sites a road-based route actually used. The first step used a 5 km neighbourhood and at least five observations, including the site itself.</p><h3>What the project shows</h3><p>With 250 km of usable range, the model finds four charging stops between A Coruña and Almería. All four fall outside the clusters. The model minimises stops, then distance. It cannot predict queues or availability.</p><h3>Scope</h3><p>Road distance and local density answer different questions. This result describes one modelled route, not every possible trip.</p><a class="button" href="https://mavazvar95.github.io/30DayMapChallenge2026-gallery/day-04-clusters/">Open project <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div><div class="caseBody" hidden><h2 id="caseTitle1">Inside Barcelona’s blocks</h2><div class="art"></div><div class="micro">GIS &amp; Cartography / Cadastre · GIS · SVG</div><h3>How do you measure the space inside a block?</h3><p>I compared three windows in Eixample, Gràcia and Poblenou. I combined the footprints inside each block before subtracting them, so overlaps would not count twice.</p><h3>What the project shows</h3><p>I subtracted building footprints from street blocks and separated enclosed courtyards from other gaps. The three samples illustrate urban form. They do not measure public access.</p><h3>Scope</h3><p>The samples represent three selected areas. A gap on a map is not evidence that a pedestrian can enter it.</p><a class="button" href="https://mavazvar95.github.io/30DayMapChallenge2026-gallery/">Open project <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div><div class="caseBody" hidden><h2 id="caseTitle2">New York by bike</h2><div class="art"></div><div class="micro">Data Science / Python · pandas · seaborn</div><h3>What does a typical ride hide?</h3><p>I look at hourly departures, time spent in the saddle and station activity separately. Each view answers a different question about how the system is used.</p><h3>What the project shows</h3><p>The notebook explores Citi Bike usage by hour, duration and station. Trip counts describe recorded journeys. They cannot tell us why someone chose a bicycle.</p><h3>Scope</h3><p>The analysis is exploratory. A busy station may reflect many factors, including the number of bikes available.</p><a class="button" href="https://github.com/mavazvar95/data_portfolio/tree/main/showcase/python/case_studies/citibike_nyc_eda/">Open project <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div><div class="caseBody" hidden><h2 id="caseTitle3">The shape of daylight</h2><div class="art"></div><div class="micro">Personal Experiments / Three.js · LiDAR · SunCalc</div><h3>Which buildings cast the longest shadows?</h3><p>I combine building geometry and elevation data with the sun’s position. Changing the hour while fixing the viewpoint makes it easier to isolate the effect of sunlight.</p><h3>What the project shows</h3><p>Change the date, time and viewpoint to compare shadows. Simplified roofs and historical elevation data limit what the scene can tell us about a building today.</p><h3>Scope</h3><p>This is an exploratory reconstruction of A Coruña, not a current daylight assessment.</p><a class="button" href="https://mavazvar95.github.io/30DayMapChallenge2026-gallery/day-05-sight/">Open project <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div><div class="caseBody" hidden><h2 id="caseTitle4">A classification notebook</h2><div class="art"></div><div class="micro">Artificial Intelligence / Python · scikit-learn</div><h3>How do I read a classification result?</h3><p>I use a logistic regression exercise to connect features and predicted labels with evaluation metrics. The notebook documents my learning process.</p><h3>What I practised</h3><p>This study notebook explores classification and evaluation metrics. The illustration is schematic and does not show measured model performance.</p><h3>Scope</h3><p>This is a practice exercise, not a deployed traffic prediction system.</p><a class="button" href="https://github.com/mavazvar95/data_portfolio/blob/main/labs/python/09_machine_learning/09_03_classification.ipynb">Open notebook <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div><div class="caseBody" hidden><h2 id="caseTitle5">Reading the web with Python</h2><div class="art"></div><div class="micro">Python &amp; Automation / Python · Requests</div><h3>What should a collection script check first?</h3><p>I start with a single request and inspect the response status before working with the returned data. I then vary the query parameters and headers.</p><h3>What I practised</h3><p>This learning notebook walks through GET requests, headers and status codes, the first steps in building a repeatable data collection process.</p><h3>Scope</h3><p>A successful request alone says nothing about data quality or permission to reuse the response.</p><a class="button" href="https://github.com/mavazvar95/data_portfolio/blob/main/labs/python/12_scraping/12_01_requests_basics.ipynb">Open notebook <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div></dialog>
-<section id="experience" class="section wrap"><div class="kicker">03 / Experience</div><h2>From roads to models<span>.</span></h2><div class="jobs"><details open><summary><span class="when">Oct 2023 – Present</span><b>Aimsun</b><small>Transport modelling &amp; product analytics</small></summary><p>I lead work on a mobility data platform, from Parquet datasets to traffic forecasts. I use Aimsun Next to test scenarios and mentor analysts on the team.</p></details><details ><summary><span class="when">Feb 2022 – Sep 2023</span><b>CPS Infraestructuras</b><small>Traffic &amp; transport analytics</small></summary><p>I combined detector readings and live traffic feeds to forecast daily demand on Spain’s roads and support planning for peak travel days.</p></details><details ><summary><span class="when">Oct 2021 – Jan 2022</span><b>Universidade da Coruña</b><small>Mobility research</small></summary><p>I used Python and SQL to turn bus location records into measures of service reliability in A Coruña.</p></details><details ><summary><span class="when">Feb 2021 – Aug 2021</span><b>iPlan Movilidad</b><small>Transport engineering</small></summary><p>I analysed service performance and demand for the Galicia Public Transport Plan and prepared reports for the Lugo mobility service.</p></details><details ><summary><span class="when">Jul 2020 – Jan 2021</span><b>Norvento Enerxía</b><small>Civil engineering</small></summary><p>I designed access roads for wind farms, checking how construction vehicles and equipment could reach each site.</p></details></div></section>
+<section id="experience" class="section wrap"><div class="kicker">03 / Experience</div><h2>From roads to models<span>.</span></h2><div class="jobs"><details open><summary><span class="when">Oct 2023 – Present</span><b>Aimsun</b>
+ <small>Transport modelling &amp; product analytics</small></summary><p>I design and simulate traffic networks, work with mobility data and manage a live traffic system maintenance project.</p><ul class="aimsun-work" aria-label="Selected Aimsun projects"><li class="aimsun-project">
+  <h4>Brighton &amp; Hove</h4>
+  <div class="aimsun-role">Lead Transport Modeller</div>
+  <p>I led transport modelling for a traffic digital twin designed to improve bus reliability along Lewes Road and Valley Gardens. The project combines live data from Yunex Traffic with Aimsun simulation to forecast traffic conditions up to 60 minutes ahead.</p>
+  <a class="aimsun-source" href="https://www.aimsun.com/latest/brighton-traffic-digital-twin-buses/">Aimsun project announcement <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+  </li><li class="aimsun-project">
+  <h4>Wiesbaden</h4>
+  <div class="aimsun-role">Project Manager · Aimsun Live Maintenance</div>
+  <p>I manage the maintenance project for Wiesbaden’s Aimsun Live system, coordinating client communication, team priorities and delivery. Aimsun Live forecasts traffic and helps operators compare response plans.</p>
+  <a class="aimsun-source" href="https://www.aimsun.com/uncategorized/wiesbaden-digi-v/">Aimsun case study <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+  </li><li class="aimsun-project">
+  <h4>Twin.Cat</h4>
+  <div class="aimsun-role">Transport Modeller · Network Design</div>
+  <p>I contribute to the design of the road network model for Barcelona’s metropolitan traffic digital twin. The project initially covers 326 km of roads and combines live data with simulation to help operators anticipate congestion and evaluate traffic measures.</p>
+  <a class="aimsun-source" href="https://www.europapress.es/catalunya/noticia-govern-crea-gemelo-digital-pionero-optimizar-trafico-prevenir-incidencias-viales-20260826142258.html">Project coverage in Spanish <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+  </li></ul></details><details><summary><span class="when">Feb 2022 – Sep 2023</span><b>CPS Infraestructuras</b>
+ <small>Traffic &amp; transport analytics</small></summary><p>I combined detector readings and live traffic feeds to forecast daily demand on Spain’s roads and support planning for peak travel days.</p></details><details><summary><span class="when">Oct 2021 – Jan 2022</span><b>Universidade da Coruña</b>
+ <small>Mobility research</small></summary><p>I used Python and SQL to turn bus location records into measures of service reliability in A Coruña.</p></details><details><summary><span class="when">Feb 2021 – Aug 2021</span><b>iPlan Movilidad</b>
+ <small>Transport engineering</small></summary><p>I analysed service performance and demand for the Galicia Public Transport Plan and prepared reports for the Lugo mobility service.</p></details><details><summary><span class="when">Jul 2020 – Jan 2021</span><b>Norvento Enerxía</b>
+ <small>Civil engineering</small></summary><p>I designed access roads for wind farms, checking how construction vehicles and equipment could reach each site.</p></details></div></section>
 <section id="play" class="dark"><div class="wrap section"><div class="kicker">04 / Digital playground</div><h2>Where would you stop?</h2>
 <div class="two"><div><p>Follow a modelled trip from A Coruña to Almería. Compare two usable ranges after reserving a safety margin. Each bar shows one leg of the trip. The longest is marked in orange.</p>
 <div id="ranges" hidden><button aria-pressed="true">250 km</button><button aria-pressed="false">350 km</button></div>

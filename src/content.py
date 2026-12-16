@@ -3,11 +3,34 @@ github='https://github.com/mavazvar95'
 gallery='https://mavazvar95.github.io/30DayMapChallenge2026-gallery/'
 labs=github+'/data_portfolio/blob/main/labs/python/'
 jobs=[
-('Oct 2023 – Present','Aimsun','Transport modelling & product analytics','I lead work on a mobility data platform, from Parquet datasets to traffic forecasts. I use Aimsun Next to test scenarios and mentor analysts on the team.'),
+('Oct 2023 – Present','Aimsun','Transport modelling & product analytics','I design and simulate traffic networks, work with mobility data and manage a live traffic system maintenance project.'),
 ('Feb 2022 – Sep 2023','CPS Infraestructuras','Traffic & transport analytics','I combined detector readings and live traffic feeds to forecast daily demand on Spain’s roads and support planning for peak travel days.'),
 ('Oct 2021 – Jan 2022','Universidade da Coruña','Mobility research','I used Python and SQL to turn bus location records into measures of service reliability in A Coruña.'),
 ('Feb 2021 – Aug 2021','iPlan Movilidad','Transport engineering','I analysed service performance and demand for the Galicia Public Transport Plan and prepared reports for the Lugo mobility service.'),
 ('Jul 2020 – Jan 2021','Norvento Enerxía','Civil engineering','I designed access roads for wind farms, checking how construction vehicles and equipment could reach each site.')]
+aimsun_work = [
+    (
+        'Brighton & Hove',
+        'Lead Transport Modeller',
+        'I led transport modelling for a traffic digital twin designed to improve bus reliability along Lewes Road and Valley Gardens. The project combines live data from Yunex Traffic with Aimsun simulation to forecast traffic conditions up to 60 minutes ahead.',
+        'Aimsun project announcement',
+        'https://www.aimsun.com/latest/brighton-traffic-digital-twin-buses/',
+    ),
+    (
+        'Wiesbaden',
+        'Project Manager · Aimsun Live Maintenance',
+        'I manage the maintenance project for Wiesbaden’s Aimsun Live system, coordinating client communication, team priorities and delivery. Aimsun Live forecasts traffic and helps operators compare response plans.',
+        'Aimsun case study',
+        'https://www.aimsun.com/uncategorized/wiesbaden-digi-v/',
+    ),
+    (
+        'Twin.Cat',
+        'Transport Modeller · Network Design',
+        'I contribute to the design of the road network model for Barcelona’s metropolitan traffic digital twin. The project initially covers 326 km of roads and combines live data with simulation to help operators anticipate congestion and evaluate traffic measures.',
+        'Project coverage in Spanish',
+        'https://www.europapress.es/catalunya/noticia-govern-crea-gemelo-digital-pionero-optimizar-trafico-prevenir-incidencias-viales-20260826142258.html',
+    ),
+]
 projects=[
 ('Transport Modelling','Beyond the charging hubs','Can an electric car cross Spain using stations outside major charging clusters?','DBSCAN · OSRM · GIS',gallery+'day-04-clusters/','route','With 250 km of usable range, the model finds four charging stops between A Coruña and Almería. All four fall outside the clusters. The model minimises stops, then distance. It cannot predict queues or availability.'),
 ('GIS & Cartography','Inside Barcelona’s blocks','Compare the open space behind street façades in three parts of Barcelona.','Cadastre · GIS · SVG',gallery,'blocks','I subtracted building footprints from street blocks and separated enclosed courtyards from other gaps. The three samples illustrate urban form. They do not measure public access.'),

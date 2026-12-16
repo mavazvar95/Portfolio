@@ -56,6 +56,24 @@ def case(i,p):
  cat,title,desc,tech,href,kind,detail=map(esc,p)
  q,method,limit=map(esc,notes[i] if i<len(notes) else [desc,detail,'See project documentation for limitations.'])
  return f'''<div class="caseBody" hidden><h2 id="caseTitle{i}">{title}</h2><div class="art"></div><div class="micro">{cat} / {tech}</div><h3>{q}</h3><p>{method}</p><h3>{'What I practised' if 'ipynb' in href else 'What the project shows'}</h3><p>{detail}</p><h3>Scope</h3><p>{limit}</p><a class="button" href="{href}">Open {'notebook' if 'ipynb' in href else 'project'} ↗</a></div>'''
+def render_aimsun_work():
+ cards = []
+ for title, role, description, source_label, href in aimsun_work:
+  cards.append(f"""<li class="aimsun-project">
+  <h4>{esc(title)}</h4>
+  <div class="aimsun-role">{esc(role)}</div>
+  <p>{esc(description)}</p>
+  <a class="aimsun-source" href="{esc(href)}">{esc(source_label)} ↗</a>
+  </li>""")
+ return '<ul class="aimsun-work" aria-label="Selected Aimsun projects">' + ''.join(cards) + '</ul>'
+
+def render_job(index, job):
+ date, employer, role, description = map(esc, job)
+ expanded = ' open' if index == 0 else ''
+ work = render_aimsun_work() if employer == 'Aimsun' else ''
+ return f"""<details{expanded}><summary><span class="when">{date}</span><b>{employer}</b>
+ <small>{role}</small></summary><p>{description}</p>{work}</details>"""
+
 trips=json.loads(read('legs.json'))
 tags=['All']+list(dict.fromkeys(p[0] for p in projects))
 Path('docs/commute.py').write_text(read('commute.py'))
@@ -67,7 +85,7 @@ data=dict(scenarios=json.dumps(scenarios),source=url('commute.py','text/plain'),
  modes=''.join(f'<button data-disciplinary="{i}" aria-pressed="{str(not i).lower()}"><span>0{i+1}</span>{esc(x[0])}</button>' for i,x in enumerate(disciplines)),
  panels=''.join(panel(i,*d) for i,d in enumerate(disciplines)),
  cases=''.join(case(i,p) for i,p in enumerate(projects)),
- jobs=''.join(f'<details {"open" if i==0 else ""}><summary><span class="when">{d}</span><b>{n}</b><small>{esc(r)}</small></summary><p>{esc(p)}</p></details>' for i,(d,n,r,p) in enumerate(jobs)),
+ jobs=''.join(render_job(i, job) for i, job in enumerate(jobs)),
  chart=''.join(f'<div class="bar {"longest" if v==max(trips["250"]) else ""}"><span>0{i+1}</span><i style="width:{v/3.5}%"></i><span>{v:.1f} km</span></div>' for i,v in enumerate(trips['250'])))
 s=read('page.html')
 for _ in range(3):s=re.sub(r'@@(\w+)',lambda m:data[m[1]],s)
