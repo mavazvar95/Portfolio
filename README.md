@@ -17,7 +17,7 @@ Open [the local site](http://127.0.0.1:8000/). The standard build only needs the
 
 ## Update the portfolio
 
-- Edit project descriptions and experience in `src/content.py`.
+- Edit personal projects and the career timeline in `src/content.py`. The professional project index is generated from `src/professional.py`, which also reuses the Aimsun project descriptions in `src/content.py`.
 - Edit the page structure in `src/page.html` and the opening animation in `src/waves.js` and `src/waves.css`.
 - The example in `src/commute.py` uses illustrative travel times. The build evaluates all 32 input combinations. Keep the displayed snippet in `src/page.html` consistent with the calculation.
 - Run the build, preview the result, then commit the source and updated `docs/` files together. GitHub Pages serves `docs/` from `main`.

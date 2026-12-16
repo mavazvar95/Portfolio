@@ -477,44 +477,18 @@ details[open] summary:after {
   max-width: 60ch;
 }
 .aimsun-work {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  list-style: none;
-  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
   margin: 0 0 28px 24%;
 }
-.aimsun-project {
-  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
-  border: 1px solid var(--line);
-  padding: clamp(14px, 2vw, 24px);
-}
-.aimsun-project:first-child {
-  grid-column: 1 / -1;
-  border-top: 2px solid var(--accent);
-}
-.aimsun-project h4 {
-  font-size: clamp(21px, 2vw, 28px);
-  letter-spacing: -0.035em;
-  margin: 0;
-}
-.aimsun-role {
-  font-size: 13px;
-  font-weight: 700;
-  margin-top: 4px;
-  color: var(--muted);
-}
-.jobs .aimsun-project p {
-  margin: 10px 0;
-  font-size: 15px;
-}
-.aimsun-source {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
+.aimsun-work a {
+  font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.aimsun-work .all-professional {
+  font-weight: 750;
 }
 .jobs small {
   font-size: 16px;
@@ -673,9 +647,6 @@ footer .lablinks a:last-child {
   .jobs p,
   .aimsun-work {
     margin-left: 0;
-  }
-  .aimsun-work {
-    grid-template-columns: minmax(0, 1fr);
   }
   .two {
     gap: 32px;

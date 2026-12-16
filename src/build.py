@@ -2,6 +2,7 @@ from pathlib import Path
 import random,math,json,base64,re
 from html import escape as esc
 from content import *
+from professional import write_professional_page
 src=Path('src')
 def read(f):return (src/f).read_text()
 def url(f,mime):return 'data:'+mime+';base64,'+base64.b64encode((Path('docs')/f).read_bytes()).decode()
@@ -56,16 +57,14 @@ def case(i,p):
  cat,title,desc,tech,href,kind,detail=map(esc,p)
  q,method,limit=map(esc,notes[i] if i<len(notes) else [desc,detail,'See project documentation for limitations.'])
  return f'''<div class="caseBody" hidden><h2 id="caseTitle{i}">{title}</h2><div class="art"></div><div class="micro">{cat} / {tech}</div><h3>{q}</h3><p>{method}</p><h3>{'What I practised' if 'ipynb' in href else 'What the project shows'}</h3><p>{detail}</p><h3>Scope</h3><p>{limit}</p><a class="button" href="{href}">Open {'notebook' if 'ipynb' in href else 'project'} ↗</a></div>'''
+
 def render_aimsun_work():
- cards = []
- for title, role, description, source_label, href in aimsun_work:
-  cards.append(f"""<li class="aimsun-project">
-  <h4>{esc(title)}</h4>
-  <div class="aimsun-role">{esc(role)}</div>
-  <p>{esc(description)}</p>
-  <a class="aimsun-source" href="{esc(href)}">{esc(source_label)} ↗</a>
-  </li>""")
- return '<ul class="aimsun-work" aria-label="Selected Aimsun projects">' + ''.join(cards) + '</ul>'
+ return """<div class="aimsun-work">
+ <a href="professional-projects.html#brighton-hove">Brighton &amp; Hove</a>
+ <a href="professional-projects.html#wiesbaden">Wiesbaden</a>
+ <a href="professional-projects.html#twin-cat">Twin.Cat</a>
+ <a class="all-professional" href="professional-projects.html">All professional projects ↗</a>
+ </div>"""
 
 def render_job(index, job):
  date, employer, role, description = map(esc, job)
@@ -95,3 +94,4 @@ Path('preview.html').write_text(s+'<!--'+Path('docs/OFL-IBM.txt').read_text()+Pa
 Path('disciplines.html').write_text(Path('preview.html').read_text().replace('</body>',"""<script>document.fonts.ready.then(()=>document.getElementById('expertise').scrollIntoView({behavior:'instant'}))</script></body>"""))
 for key,f in [('source','commute.py'),('italic','italic.woff'),('roads','roads.webp'),('canary','canary.webp'),('relief','relief.webp'),('sans','manrope.woff2'),('mono','mono.woff2')]:s=s.replace(data[key],f)
 Path('docs/index.html').write_text(s)
+write_professional_page()
