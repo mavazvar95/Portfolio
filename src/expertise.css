@@ -1,0 +1,471 @@
+#expertise {
+  background: #121314;
+  position: relative;
+}
+.atlas {
+  padding-block: clamp(54px, 5vw, 100px);
+}
+.atlasTitle {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3vw;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #474747;
+}
+.atlasTitle h2 {
+  margin: 21px 0 0;
+  font-size: clamp(50px, 5.75vw, 108px);
+  letter-spacing: -0.07em;
+}
+.atlasTitle em {
+  font:
+    italic 1.075em/0.92 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.065em;
+}
+.atlasTitle p {
+  max-width: 31ch;
+  font-size: clamp(15px, 1.12vw, 20px);
+}
+.desk {
+  display: grid;
+  grid-template-columns: 21% minmax(0, 1fr) 27%;
+  gap: 2%;
+  align-items: center;
+  margin-top: 22px;
+}
+.selector {
+  position: relative;
+}
+.selector button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 1.2vw;
+  width: 100%;
+  padding: clamp(15px, 1.65vw, 32px) 0;
+  color: #b8b8b4;
+  border-top: 1px solid #38393a;
+  letter-spacing: -0.025em;
+  font-size: clamp(16px, 1.45vw, 27px);
+  font-weight: 550;
+  transition: color 0.25s;
+}
+.selector button:last-child {
+  border-bottom: 1px solid #38393a;
+}
+.selector button span,
+.micro,
+.modelStack figcaption,
+.linked button {
+  font:
+    12px/1.5 Plex,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.selector button:after {
+  content: "";
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 100%;
+  border: 1px solid #707070;
+}
+.selector button:hover,
+.selector button[aria-pressed="true"] {
+  color: white;
+  text-decoration: none;
+}
+.selector button[aria-pressed="true"] span,
+.accent {
+  color: var(--accent);
+}
+.selector button[aria-pressed="true"]:after {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px #ff60261c;
+}
+.selector button.related:after {
+  border-color: var(--accent);
+}
+.modelStack {
+  margin: 0;
+  position: relative;
+}
+#layers {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.12;
+  position: static;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.modelStack figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #acaeaa;
+  font-size: 10px;
+  padding: 0 7%;
+}
+.modelStack button {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  gap: 10px;
+  min-height: 44px;
+}
+.skill h3 {
+  margin: 20px 0 16px;
+  font-size: clamp(30px, 2.7vw, 54px);
+  line-height: 1.07;
+  font-weight: 550;
+}
+.skill p {
+  font-size: clamp(15px, 1.15vw, 21px);
+}
+.skill .tools {
+  font: 13px/1.65 Plex;
+  color: #f5f4ed;
+  margin: 18px 0 22px;
+}
+.linked {
+  border-top: 1px solid #474747;
+  padding-top: 18px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.linked .micro {
+  width: 100%;
+  color: #acaeaa;
+  margin-bottom: 6px;
+  font-size: 10px;
+}
+.linked button {
+  padding: 9px 10px;
+  border: 1px solid #565759;
+  font-size: 10px;
+}
+.linked button:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.evidence {
+  margin-top: 22px;
+  border-bottom: 1px solid var(--accent);
+  padding-block: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 650;
+}
+.evidence:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+.evidence:after {
+  content: "→";
+  color: var(--accent);
+  font: 20px Arial;
+}
+.skill.enter {
+  animation: appear 0.38s var(--ease);
+}
+@keyframes appear {
+  from {
+    transform: translateY(12px);
+    opacity: 0.28;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.caseOpen {
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+}
+.caseOpen:before {
+  content: "+";
+  font: 22px Plex;
+}
+.caseRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 10px;
+}
+.caseRow .text {
+  border: 0;
+}
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(920px, 94%);
+  padding: 0;
+  border: none;
+  max-height: 90svh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #070809cf;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog[open] {
+  animation: appear 0.4s var(--ease);
+}
+.caseTop {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  padding: 10px 5%;
+  border-bottom: 1px solid #babbb7;
+}
+.caseTop button {
+  width: 44px;
+  height: 44px;
+  font: 30px Arial;
+}
+.caseBody {
+  padding: 4% 5% 6%;
+}
+.caseBody h2 {
+  font-size: clamp(36px, 4vw, 70px);
+  margin: 0 0 28px;
+}
+.caseBody .art {
+  height: clamp(140px, 22vh, 280px);
+  margin: 0 0 32px;
+}
+.caseBody p {
+  font-size: 17px;
+  max-width: 60ch;
+}
+.caseBody h3 {
+  font-size: 26px;
+  margin: 27px 0 10px;
+}
+.caseBody .button {
+  display: inline-block;
+  margin-top: 26px;
+}
+.caseBody .micro {
+  margin-top: 24px;
+  color: #575956;
+}
+@media (max-width: 1100px) {
+  .atlasTitle p {
+    display: none;
+  }
+  .desk {
+    grid-template-columns: 56fr 44fr;
+    gap: 22px 4%;
+  }
+  .selector {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 3%;
+  }
+  .selector button {
+    padding: 12px 0;
+    gap: 12px;
+    font-size: 16px;
+  }
+  .selector button:last-child {
+    border-bottom: none;
+  }
+  .skill p {
+    font-size: 15px;
+  }
+  .skill .tools {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .atlas {
+    padding: 48px 0;
+  }
+  .atlasTitle {
+    padding-bottom: 22px;
+  }
+  .atlasTitle h2 {
+    font-size: clamp(43px, 11vw, 60px);
+  }
+  .desk {
+    grid-template-columns: 100%;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .selector {
+    grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+  .selector button {
+    font-size: clamp(12px, 3.55vw, 16px);
+    min-height: 44px;
+    padding: 7px 0;
+    gap: 6px;
+  }
+  .selector button span {
+    font-size: 10px;
+  }
+  .selector button:after {
+    width: 5px;
+    height: 5px;
+  }
+  .modelStack {
+    width: min(100%, 390px);
+    margin: auto;
+  }
+  #layers {
+    aspect-ratio: 1.27;
+  }
+  .modelStack figcaption {
+    font-size: 9px;
+    padding: 0;
+  }
+  .skill h3 {
+    margin: 10px 0 12px;
+  }
+  .skill .tools {
+    margin: 12px 0;
+  }
+  .evidence {
+    margin-top: 10px;
+  }
+  .caseBody p {
+    font-size: 15px;
+  }
+  .caseTop .micro {
+    font-size: 10px;
+  }
+  .caseBody h3 {
+    font-size: 21px;
+  }
+}
+@media (min-width: 1101px) {
+  .atlas {
+    padding-block: clamp(35px, 5vh, 68px);
+  }
+  .desk {
+    margin-top: 14px;
+  }
+  .atlasTitle {
+    padding-bottom: 26px;
+  }
+  .atlasTitle h2 {
+    margin-top: 14px;
+    font-size: clamp(48px, min(5.5vw, 8.75vh), 99px);
+  }
+  #layers {
+    max-height: calc(100svh - 342px);
+    min-height: 396px;
+  }
+  .selector button {
+    padding-block: clamp(13px, 2.4vh, 30px);
+  }
+}
+@media (min-width: 951px) and (max-width: 1100px) {
+  .desk {
+    grid-template-columns: 22% minmax(0, 1fr) 30%;
+    gap: 2%;
+  }
+  .selector {
+    grid-column: span 1;
+    display: block;
+  }
+  .selector button {
+    padding-block: 18px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  .atlas {
+    padding-block: 35px;
+  }
+  .atlasTitle {
+    padding-bottom: 20px;
+  }
+  .atlasTitle p {
+    display: block;
+    max-width: 28ch;
+    font-size: 14px;
+  }
+  .linked button {
+    font-size: 9px;
+  }
+  .skill .tools {
+    margin: 12px 0;
+  }
+  .skill h3 {
+    margin-top: 10px;
+    font-size: 28px;
+  }
+  .evidence {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .atlas {
+    padding-block: 30px;
+  }
+  .atlasTitle h2 {
+    margin-top: 13px;
+    font-size: clamp(32px, 8.8vw, 52px);
+    letter-spacing: -0.06em;
+  }
+  .atlasTitle {
+    padding-bottom: 14px;
+  }
+  .selector {
+    gap: 0 12px;
+  }
+  .desk {
+    margin-top: 6px;
+    gap: 8px;
+  }
+  .modelStack {
+    width: min(100%, 360px);
+  }
+  #layers {
+    aspect-ratio: 1.41;
+  }
+  .skill h3 {
+    font-size: 26px;
+    margin-top: 8px;
+  }
+  .skill p {
+    font-size: 15px;
+  }
+  .modelStack figcaption {
+    padding: 0 6px;
+  }
+  .chapter .choices {
+    gap: 13px;
+  }
+}
+.atlasTitle h2 em {margin-left:.055em}
+#skillPanels h3{letter-spacing:-.038em}
+.caseBody p + h3 {margin-top:24px}
+@media(min-width:1101px){#skillPanels{align-self:center}.desk {min-height:min(480px,58vh)}}

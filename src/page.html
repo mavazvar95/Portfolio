@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miguel Ángel Vázquez Varela — Mobility, data & maps</title>
+<meta name="description" content="Transport engineer Miguel Ángel Vázquez Varela explores urban mobility through simulation, spatial analysis, Python and interactive maps.">
+<meta name="theme-color" content="#141516"><link rel="icon" href="@@icon"><style>@@styles</style><noscript><style>.opening{height:auto!important}#codeDemo,#sceneStep,#tryCode,#explain{display:none!important}.study,#waveControl,.modelStack,.selector,.caseOpen,.linked,.evidence{display:none!important}.desk{display:block!important}.skill{margin:25px 0}.journey{height:auto;min-height:0}.stage{position:relative}.rail,.key,.corner,.sandbox{display:none!important}@media(max-width:850px){header{position:relative}header>.wrap{height:auto;display:block;padding:18px 0}nav.flex{display:flex;position:static;flex-direction:row;flex-wrap:wrap;box-shadow:none;padding-bottom:0}#menu{display:none}.hero{min-height:0;padding:60px 0}}</style></noscript></head>
+<body><a class="skip" href="#work">Skip to projects</a>
+<header><div class="wrap flex"><a href="#home" class="brand flex" aria-label="Miguel Ángel Vázquez Varela, home">@@logo</a>
+<a class="quickSocial" href="@@linkedin">LinkedIn ↗</a><button id="menu" aria-controls="nav" aria-expanded="false">Menu +</button>
+<nav id="nav" class="flex" aria-label="Portfolio"><a href="#about">About</a><a href="#work">Projects</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#play">Playground</a><a href="#contact">Contact</a><a class="socialLink" href="@@linkedin">LinkedIn ↗</a></nav></div></header>
+<main><div class="opening"><section id="home" class="stage" aria-label="Introduction">
+<canvas id="waveField" aria-hidden="true"></canvas>
+<div class="wrap story">
+<div class="chapter active" id="introCopy">
+<div class="over"><i></i>Transport modeller　/　Barcelona</div>
+<h1>Miguel Ángel<br><em>Vázquez Varela</em></h1>
+<p>At <strong>Aimsun</strong>, I build traffic models and write Python tools to explore how changes to city streets affect everyday journeys.</p>
+<div class="choices"><a class="button" href="#work">View projects ↓</a><button id="tryCode"><span>&lt;/&gt;</span> See the code ↓</button></div>
+</div>
+<div id="codeDemo" inert>
+<div class="over"><i></i>Python　/　Illustrative commute</div>
+<h2>Which way <em>is faster?</em></h2>
+<p>Change the bus wait or add rain to see which trip gets you to work first.</p>
+<div class="editor">
+<div class="file"><a download="commute.py" href="@@source">commute.py ↓</a><span>Python 3</span></div>
+<pre><code>times = {
+    <b>"Bus"</b>: <i>12</i> + <i id="waitValue">3</i>,
+    <b>"Bike"</b>: <i>24</i> <strong>if</strong> <i id="weather">False</i> <strong>else</strong> <i>18</i>,
+    <b>"Metro"</b>: <i>21</i>,
+}
+fastest = <strong>min</strong>(times, key=times.get)</code></pre>
+<output id="winner" aria-live="polite"></output>
+</div>
+<div class="inputs"><label for="minutes">Bus wait <span id="minuteLabel">3 min</span></label><input id="minutes" type="range" min="0" max="15" value="3"><label class="rain"><input id="rain" type="checkbox"> Rain</label></div>
+</div>
+</div>
+<div class="rail wrap">
+<div class="waveActions"><a href="@@github">GitHub ↗</a><a href="@@linkedin">LinkedIn ↗</a></div>
+<button id="sceneStep">01　/　02　　Scroll to explore ↓</button><button id="waveControl" aria-label="Pause waves"><i></i></button>
+</div>
+</section></div>
+<section class="wrap section" id="work"><div class="kicker">01 / Portfolio</div><h2>Selected work<span>.</span></h2>
+<div id="filters" hidden>@@filters</div><div class="projects">@@projects</div></section>
+@@expertise
+<div class="wrap"><button id="explain">How I’d test a bus lane <span>+</span></button></div><dialog id="example" aria-labelledby="exampleTitle">
+<div class="flex"><div class="micro">Illustrative scenario</div><form method="dialog"><button aria-label="Close">×</button></form></div>
+<h2 id="exampleTitle">Would a bus lane <em>save you time?</em></h2>
+<p>I’d start with a real morning commute. Where does the bus lose time? If it’s stuck in traffic, a dedicated lane could help. If it’s waiting at red lights, changing the signals might do more.</p>
+<p>I’d simulate both options with the same number of travellers. Then I’d compare door-to-door times for bus passengers and drivers, including people on nearby streets.</p>
+<hr><div class="micro">My research　/　A Coruña</div>
+<p>At the Universidade da Coruña, I used Python and SQL to measure bus service reliability from vehicle location records.</p>
+<a href="#experience" id="researchLink">See my experience ↓</a></dialog>
+<dialog id="caseDialog"><div class="caseTop flex"><span class="micro">Project notes　/　MV</span><button aria-label="Close project notes" id="closeCase">×</button></div>@@cases</dialog>
+<section id="experience" class="section wrap"><div class="kicker">03 / Experience</div><h2>From roads to models<span>.</span></h2><div class="jobs">@@jobs</div></section>
+<section id="play" class="dark"><div class="wrap section"><div class="kicker">04 / Digital playground</div><h2>Where would you stop?</h2>
+<div class="two"><div><p>Follow a modelled trip from A Coruña to Almería. Compare two usable ranges after reserving a safety margin. Each bar shows one leg of the trip. The longest is marked in orange.</p>
+<div id="ranges" hidden><button aria-pressed="true">250 km</button><button aria-pressed="false">350 km</button></div>
+<div id="towns" class="waypoints">Bembibre → Arévalo → Tembleque → Jaén</div><p id="result" aria-live="polite">250 km of usable range · 4 stops</p><a class="text" href="@@atlas">Explore the full atlas ↗</a></div>
+<div class="chart"><div class="tag">Distance per leg / km</div>@@chart</div></div>
+<p class="note">Precomputed routes · ≥150 kW · MITECO, OSRM / © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The model minimises stops, then distance. It does not account for queues or real-time availability.</p>
+<p class="note">Route map · Terrain from <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen terrain tiles</a> (SRTM / USGS, GMTED2010, ETOPO1). Mainland outline from Natural Earth. Spanish road network © <a href="https://www.scne.es/">Sistema Cartográfico Nacional</a> (IGN, Redes de Transporte, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Generalised and recoloured, Canary Islands shown at a separate scale. Highlighted itinerary and stations from my <a href="@@atlas">charging atlas</a>, OSRM / © OpenStreetMap contributors (ODbL) and MITECO. <a href="https://github.com/mavazvar95/30DayMapChallenge2026-gallery/blob/main/day-04-clusters/methodology.md">Method and limitations ↗</a></p><div class="lablinks"><a href="@@gallery">Interactive maps ↗</a><a href="@@github/data_portfolio/tree/main/labs">Python notebooks ↗</a><a href="@@github/ai-engineering-from-scratch">AI study log ↗</a></div></div></section>
+<details class="study"><summary class="wrap">Explore the charging route on a map</summary>@@journey</details>
+<section class="sandbox hero"><div class="wrap"><div class="kicker">Visual experiment / synthetic city</div><h2>Street level<span>.</span></h2></div><div class="model"><div id="scene"><canvas hidden role="img" aria-label="Illustrative city with animated traffic on a bridge"></canvas></div>
+<div class="modes flex"><div id="views" role="group" aria-label="City layers"><button aria-pressed="true">City</button><button aria-pressed="false">Network</button><button aria-pressed="false">Flows</button></div><span class="meta" aria-live="polite" id="caption">Building form &amp; street activity</span></div></div>
+<div class="wrap hud flex" hidden><div class="tag">Fig. 01 &nbsp; / &nbsp; Synthetic city</div>
+<div class="flex dial"><label for="clock">Time of day</label><input id="clock" type="range" min="0" max="23" value="15" aria-label="Illustrative time of day"><output for="clock">15:00</output><button aria-label="Pause traffic" id="motion"><span hidden></span><i></i></button></div>
+<a class="reach" href="#contact">Get in touch ↗</a></div>
+</section><section id="about" class="wrap section two"><div><div class="kicker">05 / About</div><h2>Miguel Ángel<br>Vázquez Varela<span>.</span></h2></div><div><p>I started out designing roads for wind farms in Galicia. Later, I worked with bus location records in A Coruña. Both jobs taught me to ask what a route looks like to the person making the trip.</p><p>Today I build transport models and data products at Aimsun in Barcelona. Outside work, I draw maps, write Python notebooks and turn questions about cities into small interactive experiments.</p></div></section>
+</main><footer id="contact" class="dark"><div class="wrap section"><div class="kicker">06 / Contact</div><h2>Let’s talk mobility<span>.</span></h2>
+<a class="contactLink" href="@@linkedin">Connect on LinkedIn ↗</a><div class="lablinks"><a href="@@github">GitHub ↗</a><a href="#home">Back to top ↑</a></div></div></footer>
+<script>@@script</script></body></html>
