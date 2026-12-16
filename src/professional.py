@@ -24,7 +24,7 @@ GROUPS = [
     ('analytics', 'Data platforms & forecasting', [
         ('abu-dhabi', 'Fusion Engine · Abu Dhabi', 'Aimsun · United Arab Emirates', 'Analytics project lead',
          'I led the design and implementation of a centralised mobility data platform. The work brought together operational KPIs, Parquet datasets, traffic forecasts and automated dashboards. I coordinated stakeholders and mentored junior analysts.',
-         ('Abu Dhabi Mobility announcement', 'https://admobility.gov.ae/en/news/fusion')),
+         ('Watch the Fusion project video by Pixonal', 'https://vimeo.com/1024637892')),
         ('cps', 'National traffic forecasting', 'CPS Infraestructuras · Spain', 'Data Analyst',
          'I combined detector readings and live traffic feeds to produce daily traffic forecasts for Spain’s road network and support planning for peak travel days and special events.',
          ('CPS traffic management services (context)', 'https://cps.es/movilidad-y-gestion-del-trafico/')),
