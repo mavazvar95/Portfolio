@@ -12,32 +12,38 @@ def aimsun_case(index, slug, location):
 # Slug, title, employer or location, role, contribution, optional public source.
 GROUPS = [
     ('modelling', 'Modelling & simulation', [
-        aimsun_case(0, 'brighton-hove', 'UK'),
-        aimsun_case(2, 'twin-cat', 'Barcelona'),
+        aimsun_case(0, 'brighton-hove', 'United Kingdom'),
+        aimsun_case(2, 'twin-cat', 'Barcelona, Spain'),
     ]),
     ('operations', 'Live traffic operations', [
         aimsun_case(1, 'wiesbaden', 'Germany'),
         ('zagreb', 'Zagreb', 'Aimsun · Croatia', 'Real-time traffic monitoring',
-         'I helped implement real-time traffic monitoring to support signal operations and congestion management.', None),
+         'I helped implement real-time traffic monitoring to support signal operations and congestion management.',
+         ('Local coverage of Zagreb traffic operations (context)', 'https://www.croatiaweek.com/zagreb-launches-modern-traffic-management-centre-to-ease-congestion-and-speed-up-public-transport/')),
     ]),
     ('analytics', 'Data platforms & forecasting', [
         ('abu-dhabi', 'Fusion Engine · Abu Dhabi', 'Aimsun · United Arab Emirates', 'Analytics project lead',
-         'I led the design and implementation of a centralised mobility data platform. The work brought together operational KPIs, Parquet datasets, traffic forecasts and automated dashboards. I coordinated stakeholders and mentored junior analysts.', None),
+         'I led the design and implementation of a centralised mobility data platform. The work brought together operational KPIs, Parquet datasets, traffic forecasts and automated dashboards. I coordinated stakeholders and mentored junior analysts.',
+         ('Abu Dhabi Mobility announcement', 'https://admobility.gov.ae/en/news/fusion')),
         ('cps', 'National traffic forecasting', 'CPS Infraestructuras · Spain', 'Data Analyst',
-         'I combined detector readings and live traffic feeds to produce daily traffic forecasts for Spain’s road network and support planning for peak travel days and special events.', None),
+         'I combined detector readings and live traffic feeds to produce daily traffic forecasts for Spain’s road network and support planning for peak travel days and special events.',
+         ('CPS traffic management services (context)', 'https://cps.es/movilidad-y-gestion-del-trafico/')),
     ]),
     ('research', 'Safety & mobility research', [
-        ('phoebe', 'PHOEBE', 'Aimsun · Research', 'Predictive road safety',
+        ('phoebe', 'PHOEBE', 'Aimsun · Greece, Spain and United Kingdom (project pilots)', 'Predictive road safety',
          'I worked on integrating iRAP safety scores into transport models to study road safety through simulation.',
-         ('Aimsun research article', 'https://www.aimsun.com/innovation-blog/road-safety/')),
-        ('improvebus', 'IMPROVEBUS', 'Universidade da Coruña · Spain', 'Mobility research',
-         'I analysed bus location records with Python and SQL to measure service reliability. The research examined how dedicated bus infrastructure affects public transport performance.', None),
+         ('European Commission project profile', 'https://cordis.europa.eu/project/id/101076963')),
+        ('improvebus', 'IMPROVEBUS', 'Universidade da Coruña · A Coruña, Spain', 'Mobility research',
+         'I analysed bus location records with Python and SQL to measure service reliability. The research examined how dedicated bus infrastructure affects public transport performance.',
+         ('University project profile', 'https://www.agrupacionciteec.udc.es/2019/01/01/improvebus-paradas-transbordos-y-reserva-de-plataforma-analisis-experimental-y-modelizacion-de-su-influencia-en-sistemas-de-autobus/')),
     ]),
     ('planning', 'Transport planning & engineering', [
-        ('galicia-lugo', 'Public transport in Galicia and Lugo', 'iPlan Movilidad · Spain', 'Transport Engineer',
-         'I analysed demand and service performance for Galicia’s Public Transport Plan and prepared technical reports for the Lugo mobility service.', None),
+        ('galicia-lugo', 'Public transport in Galicia and Lugo', 'iPlan Movilidad · Galicia, Spain', 'Transport Engineer',
+         'I analysed demand and service performance for Galicia’s Public Transport Plan and prepared technical reports for the Lugo mobility service.',
+         ('Lugo metropolitan transport plan (context)', 'https://www.elprogreso.es/lugo/xunta-y-ayuntamientos-del-area-de-lugo-renuevan-el-plan-de-transporte-metropolitano/20170512165440405285.html')),
         ('norvento', 'Wind farm access design', 'Norvento Enerxía · Spain', 'Civil Engineer',
-         'I designed access roads for wind farms, checking that construction vehicles and equipment could reach each site.', None),
+         'I designed access roads for wind farms, checking that construction vehicles and equipment could reach each site.',
+         ('Norvento wind energy coverage (context)', 'https://elperiodicodelaenergia.com/norvento-conecta-los-seis-parques-eolicos-que-ha-construido-en-galicia-para-un-total-de-128-mw/')),
     ]),
 ]
 
