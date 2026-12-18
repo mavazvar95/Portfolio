@@ -6,7 +6,7 @@
 <body><a class="skip" href="#work">[[t:Skip to projects]]</a>
 <header><div class="wrap flex"><a href="#home" class="brand flex" aria-label="[[t:Miguel Ángel Vázquez Varela, home]]">@@logo</a>
 <a class="quickSocial" href="@@linkedin">LinkedIn ↗</a><button id="menu" aria-controls="nav" aria-expanded="false">[[t:Menu +]]</button>
-<nav id="nav" class="flex" aria-label="[[t:Portfolio]]"><a href="#about">[[t:About]]</a><a href="#work">[[t:Personal work]]</a><a href="professional-projects.html">[[t:Professional work]]</a><a href="#expertise">[[t:Expertise]]</a><a href="#experience">[[t:Experience]]</a><a href="#play">[[t:Playground]]</a><a href="#contact">[[t:Contact]]</a><a class="socialLink" href="@@linkedin">LinkedIn ↗</a></nav>@@languageLinks</div></header>
+<nav id="nav" class="flex" aria-label="[[t:Portfolio]]"><a href="#work">[[t:Projects]]</a><a href="#expertise">[[t:Approach]]</a><a href="#experience">[[t:Experience]]</a><a href="#play">[[t:Experiments]]</a><a href="#contact">[[t:Contact]]</a><a class="socialLink" href="@@linkedin">LinkedIn ↗</a></nav>@@languageLinks</div></header>
 <main><div class="opening" id="home"><section class="stage opening-stage" aria-label="[[t:Introduction]]">
 <canvas id="waveField" aria-hidden="true"></canvas>
 <div class="wrap story">
@@ -38,12 +38,36 @@ fastest = <strong>min</strong>(times, key=times.get)</code></pre>
 <button id="sceneStep">[[t:Commute demo ↓]]</button><button id="waveControl" aria-label="[[t:Pause waves]]"><i></i></button>
 </div>
 </section></div>
+<section class="wrap section" id="work" aria-labelledby="work-title">
+  <div class="portfolio-heading">
+    <h2 id="work-title">[[t:Selected work]]<span>.</span></h2>
+    <p>[[t:I use traffic models and mobility data to assess changes to transport networks.]]</p>
+  </div>
+  <div class="work-subheading">
+    <h3>[[t:Professional projects]]</h3>
+    <a class="text" href="professional-projects.html">[[t:See all professional projects]] ↗</a>
+  </div>
+  <div class="home-featured">@@homeFeatured</div>
+  <div class="work-subheading">
+    <h3>[[t:Personal projects]]</h3>
+    <p>[[t:Maps, data analysis and code I use to explore questions outside work.]]</p>
+  </div>
+  <div id="filters" role="group" aria-label="[[t:Filter projects by discipline]]" hidden>@@filters</div>
+  <p id="work-count" role="status">[[t:@@workCount projects]]</p>
+  <div class="projects" id="work-projects">@@projects</div>
+</section>
+<section id="expertise" class="dark" aria-labelledby="approach-title">
+  <div class="wrap section">
+    <div class="portfolio-heading">
+      <h2 id="approach-title">[[t:How I work]]<span>.</span></h2>
+      <p>[[t:I start with what is happening on the network, build a model and compare what could change.]]</p>
+    </div>
 <section id="traffic-twin" class="traffic-flow" aria-labelledby="traffic-flow-title">
-  <div class="wrap traffic-flow-inner">
+  <div class="traffic-flow-inner">
     <div>
-      <h2 id="traffic-flow-title">[[t:How a traffic digital twin works]]</h2>
+      <h3 id="traffic-flow-title">[[t:How a traffic digital twin works]]</h3>
       <p>[[t:A traffic digital twin brings live data and simulation together. Operators can anticipate changes in the network, compare responses and decide how to act.]]</p>
-      <a href="professional-projects.html">[[t:See my professional projects]] ↗</a>
+      <button id="explain" class="text">[[t:How I’d test a bus lane]] <span aria-hidden="true">+</span></button>
     </div>
     <div class="traffic-flow-visual">
       <figure class="traffic-flow-map" hidden>
@@ -70,12 +94,10 @@ fastest = <strong>min</strong>(times, key=times.get)</code></pre>
     </div>
   </div>
 </section>
-<section class="wrap section" id="work"><div class="kicker">[[t:01 / Portfolio]]</div><h2>[[t:Selected work]]<span>.</span></h2>
-<div id="filters" role="group" aria-label="[[t:Filter projects by discipline]]" hidden>@@filters</div>
-<p id="work-count" role="status">[[t:@@workCount projects]]</p>
-<div class="projects" id="work-projects">@@projects</div></section>
-@@expertise
-<div class="wrap"><button id="explain">[[t:How I’d test a bus lane]] <span>+</span></button></div><dialog id="example" aria-labelledby="exampleTitle">
+    @@expertise
+  </div>
+</section>
+<dialog id="example" aria-labelledby="exampleTitle">
 <div class="flex"><div class="micro">[[t:Illustrative scenario]]</div><form method="dialog"><button [[t:aria-label="Close"]]>×</button></form></div>
 <h2 id="exampleTitle">[[t:Would a bus lane <em>save you time?</em>]]</h2>
 <p>[[t:I’d start with a real morning commute. Where does the bus lose time? If it’s stuck in traffic, a dedicated lane could help. If it’s waiting at red lights, changing the signals might do more.]]</p>
@@ -84,21 +106,34 @@ fastest = <strong>min</strong>(times, key=times.get)</code></pre>
 <p>[[t:At the Universidade da Coruña, I used Python and SQL to measure bus service reliability from vehicle location records.]]</p>
 <a href="#experience" id="researchLink">[[t:See my experience ↓]]</a></dialog>
 <dialog id="caseDialog"><div class="caseTop flex"><span class="micro">[[t:Project notes　/　MV]]</span><button aria-label="[[t:Close project notes]]" id="closeCase">×</button></div>@@cases</dialog>
-<section id="experience" class="section wrap"><div class="kicker">03 / [[t:Experience]]</div><h2>[[t:From roads to models]]<span>.</span></h2><div class="jobs">@@jobs</div></section>
-<section id="play" class="dark"><div class="wrap section"><div class="kicker">[[t:04 / Digital playground]]</div><h2>[[t:Where would you stop?]]</h2>
+<section id="experience" class="section wrap" aria-labelledby="experience-title">
+  <div class="portfolio-heading">
+    <h2 id="experience-title">[[t:Experience]]<span>.</span></h2>
+    <p>[[t:From road design and bus reliability research to traffic modelling and live network operations.]]</p>
+  </div>
+  <div class="jobs">@@jobs</div>
+  <section id="about" class="experience-about two"><div><h3>[[t:About me]]</h3></div><div><p>[[t:I started out designing roads for wind farms in Galicia. Later, I worked with bus location records in A Coruña. Both jobs taught me to ask what a route looks like to the person making the trip.]]</p><p>[[t:Today I build transport models and data products at Aimsun in Barcelona. Outside work, I draw maps, write Python notebooks and turn questions about cities into small interactive experiments.]]</p></div></section>
+</section>
+<section id="play" class="dark" aria-labelledby="play-title">
+  <div class="wrap section">
+    <div class="portfolio-heading">
+      <h2 id="play-title">[[t:Experiments]]<span>.</span></h2>
+      <p>[[t:Try the same approach on a smaller scale. Change an assumption and see what happens in the model.]]</p>
+    </div>
+    <div class="work-subheading"><h3>[[t:Where would you stop?]]</h3></div>
 <div class="two"><div><p>[[t:Follow a modelled trip from A Coruña to Almería. Compare two usable ranges after reserving a safety margin. Each bar shows one leg of the trip. The longest is marked in orange.]]</p>
 <div id="ranges" hidden><button aria-pressed="true">250 km</button><button aria-pressed="false">350 km</button></div>
 <div id="towns" class="waypoints">Bembibre → Arévalo → Tembleque → Jaén</div><p id="result" aria-live="polite">[[t:250 km of usable range · 4 stops]]</p><a class="text" href="@@atlas">[[t:Explore the full atlas]] ↗</a></div>
 <div class="chart"><div class="tag">[[t:Distance per leg / km]]</div>@@chart</div></div>
 <p class="note">[[t:Precomputed routes]] · ≥150 kW · MITECO, OSRM / © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. [[t:The model minimises stops, then distance. It does not account for queues or real-time availability.]]</p>
-<p class="note">[[t:Route map · Terrain from]] <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen terrain tiles</a> (SRTM / USGS, GMTED2010, ETOPO1). [[t:Mainland outline from Natural Earth. Spanish road network]] © <a href="https://www.scne.es/">Sistema Cartográfico Nacional</a> (IGN, Redes de Transporte, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). [[t:Generalised and recoloured, Canary Islands shown at a separate scale. Highlighted itinerary and stations from my]] <a href="@@atlas">[[t:charging atlas]]</a>, OSRM / © OpenStreetMap contributors (ODbL) and MITECO. <a href="https://github.com/mavazvar95/30DayMapChallenge2026-gallery/blob/main/day-04-clusters/methodology.md">[[t:Method and limitations]] ↗</a></p><div class="lablinks"><a href="@@gallery">[[t:Interactive maps]] ↗</a><a href="@@github/data_portfolio/tree/main/labs">[[t:Python notebooks]] ↗</a><a href="@@github/ai-engineering-from-scratch">[[t:AI study log]] ↗</a></div></div></section>
+<p class="note">[[t:Route map · Terrain from]] <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen terrain tiles</a> (SRTM / USGS, GMTED2010, ETOPO1). [[t:Mainland outline from Natural Earth. Spanish road network]] © <a href="https://www.scne.es/">Sistema Cartográfico Nacional</a> (IGN, Redes de Transporte, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). [[t:Generalised and recoloured, Canary Islands shown at a separate scale. Highlighted itinerary and stations from my]] <a href="@@atlas">[[t:charging atlas]]</a>, OSRM / © OpenStreetMap contributors (ODbL) and MITECO. <a href="https://github.com/mavazvar95/30DayMapChallenge2026-gallery/blob/main/day-04-clusters/methodology.md">[[t:Method and limitations]] ↗</a></p><div class="lablinks"><a href="@@gallery">[[t:Interactive maps]] ↗</a><a href="@@github/data_portfolio/tree/main/labs">[[t:Python notebooks]] ↗</a><a href="@@github/ai-engineering-from-scratch">[[t:AI study log]] ↗</a></div></div>
 <details class="study"><summary class="wrap">[[t:Explore the charging route on a map]]</summary>@@journey</details>
-<section id="street-level" class="sandbox hero"><div class="wrap"><div class="kicker">[[t:Visual experiment / synthetic city]]</div><h2>[[t:Street level]]<span>.</span></h2></div><div class="model"><div id="scene"><canvas hidden role="img" aria-label="[[t:Illustrative city with animated traffic on a bridge]]"></canvas></div>
+<section id="street-level" class="sandbox hero"><div class="wrap"><h3>[[t:Street level]]</h3><p>[[t:Switch between buildings, streets and traffic flows to see three views of the same model.]]</p></div><div class="model"><div id="scene"><canvas hidden role="img" aria-label="[[t:Illustrative city with animated traffic on a bridge]]"></canvas></div>
 <div class="modes flex"><div id="views" role="group" aria-label="[[t:City layers]]"><button aria-pressed="true">[[t:City]]</button><button aria-pressed="false">[[t:Network]]</button><button aria-pressed="false">[[t:Flows]]</button></div><span class="meta" aria-live="polite" id="caption">[[t:Building form &amp; street activity]]</span></div></div>
-<div class="wrap hud flex" hidden><div class="tag">Fig. 01 &nbsp; / &nbsp; [[t:Synthetic city]]</div>
+<div class="wrap hud flex" hidden><div class="tag">[[t:Synthetic city]]</div>
 <div class="flex dial"><label for="clock">[[t:Time of day]]</label><input id="clock" type="range" min="0" max="23" value="15" aria-label="[[t:Illustrative time of day]]"><output for="clock">15:00</output><button aria-label="[[t:Pause traffic]]" id="motion"><span hidden></span><i></i></button></div>
 <a class="reach" href="#contact">[[t:Get in touch]] ↗</a></div>
-</section><section id="about" class="wrap section two"><div><div class="kicker">[[t:05 / About]]</div><h2>Miguel Ángel<br>Vázquez Varela<span>.</span></h2></div><div><p>[[t:I started out designing roads for wind farms in Galicia. Later, I worked with bus location records in A Coruña. Both jobs taught me to ask what a route looks like to the person making the trip.]]</p><p>[[t:Today I build transport models and data products at Aimsun in Barcelona. Outside work, I draw maps, write Python notebooks and turn questions about cities into small interactive experiments.]]</p></div></section>
-</main><footer id="contact" class="dark"><div class="wrap section"><div class="kicker">[[t:06 / Contact]]</div><h2>[[t:Let’s talk mobility]]<span>.</span></h2>
+</section></section>
+</main><footer id="contact" class="dark"><div class="wrap section"><div class="portfolio-heading"><h2>[[t:Let’s talk mobility]]<span>.</span></h2></div>
 <a class="contactLink" href="@@linkedin">[[t:Connect on LinkedIn]] ↗</a><div class="lablinks"><a href="@@github">GitHub ↗</a><a href="#home">[[t:Back to top ↑]]</a></div></div></footer>
 <script>@@script</script></body></html>

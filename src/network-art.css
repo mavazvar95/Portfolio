@@ -21,7 +21,7 @@
 .network-art .network-node { fill: var(--network-light); stroke: var(--network-accent); stroke-width: 2.5; }
 .network-art .network-signal { stroke: var(--network-light); stroke-width: 3; stroke-dasharray: 3 97; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .feature:is(:hover, :focus-visible) .network-signal {
+  :is(.feature, .home-project):is(:hover, :focus-visible) .network-signal {
     opacity: 1;
     animation: network-signal-travel 1.8s ease-out both;
   }

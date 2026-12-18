@@ -336,5 +336,20 @@
   "Traffic readings": "Datos de tráfico",
   "Route options": "Rutas alternativas",
   "Signal plan": "Plan semafórico",
-  "Illustrative diagrams": "Esquemas ilustrativos"
+  "Illustrative diagrams": "Esquemas ilustrativos",
+  "Projects": "Proyectos",
+  "Approach": "Método",
+  "Experiments": "Experimentos",
+  "Professional projects": "Proyectos profesionales",
+  "See all professional projects": "Ver todos los proyectos profesionales",
+  "Personal projects": "Proyectos personales",
+  "Maps, data analysis and code I use to explore questions outside work.": "Mapas, análisis de datos y código con los que exploro preguntas fuera del trabajo.",
+  "How I work": "Cómo trabajo",
+  "I start with what is happening on the network, build a model and compare what could change.": "Parto de lo que ocurre en la red, construyo un modelo y comparo qué podría cambiar.",
+  "Connected disciplines": "Disciplinas conectadas",
+  "From road design and bus reliability research to traffic modelling and live network operations.": "Del diseño de carreteras y la investigación sobre la fiabilidad de los autobuses a la simulación y la operación de redes en tiempo real.",
+  "About me": "Sobre mí",
+  "Try the same approach on a smaller scale. Change an assumption and see what happens in the model.": "Prueba el mismo método a menor escala. Cambia una hipótesis y observa qué ocurre en el modelo.",
+  "Switch between buildings, streets and traffic flows to see three views of the same model.": "Cambia entre edificios, calles y flujos de tráfico para ver tres caras del mismo modelo.",
+  "I use traffic models and mobility data to assess changes to transport networks.": "Uso modelos de tráfico y datos de movilidad para evaluar cambios en las redes de transporte."
 }

@@ -6,7 +6,7 @@ menuEl.onclick=()=>toggle(!navEl.classList.contains('open'))
 navEl.onclick=()=>toggle(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl.classList.contains('open')){toggle(false);menuEl.focus()}})
 document.querySelector('header').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))toggle(false)}
-const links=[...navEl.querySelectorAll('a[href^="#"]')],sections=[...document.querySelectorAll('section[id]:not(#traffic-twin,#street-level),footer')]
+const links=[...navEl.querySelectorAll('a[href^="#"]')],sections=links.map(link=>document.getElementById(link.hash.slice(1)))
 function locationMark(){
  const id=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3?'contact':sections.filter(e=>e.getBoundingClientRect().top<=innerHeight*.32).at(-1)?.id
  for(const a of links)if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')

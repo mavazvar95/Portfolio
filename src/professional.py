@@ -74,6 +74,16 @@ def render_featured(language):
     )
 
 
+def render_home_featured(language, prefix):
+    return '\n'.join(
+        f'<a class="home-project" href="{prefix}professional-projects.html#{slug}">'
+        f'{featured_diagram(style)}'
+        f'<span><strong>{escape(translate(title, language))}</strong>'
+        f'<small>{escape(translate(role, language))}</small></span></a>'
+        for slug, style, title, role, _ in FEATURED
+    )
+
+
 def render_case(case, language):
     slug, title, context, role, description, source = case
     link = ''

@@ -2,7 +2,7 @@ from pathlib import Path
 import random,math,json,base64,re
 from html import escape as esc
 from content import *
-from professional import write_professional_page
+from professional import render_home_featured, write_professional_page
 from network_art import network_nodes
 from localize import language_links, language_metadata, localize, translate
 src=Path('src')
@@ -122,7 +122,7 @@ media = {
  'sans': ('manrope.woff2', 'font/woff2'),
  'mono': ('mono.woff2', 'font/woff2'),
 }
-styles = '\n'.join(read(name) for name in ('style.css', 'journey.css', 'expertise.css', 'waves.css', 'language.css', 'network-art.css'))
+styles = '\n'.join(read(name) for name in ('style.css', 'journey.css', 'expertise.css', 'waves.css', 'language.css', 'network-art.css', 'portfolio.css'))
 scripts = ('ui.js', 'city.js', 'journey.js', 'expertise.js', 'waves.js', 'traffic-flow.js', 'language.js')
 arrow='<svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg>'
 
@@ -149,6 +149,7 @@ def render_home(language, standalone=False):
   script='\n;'.join(localize(read(name), language) for name in scripts),
   trips=json.dumps(trips),
   workCount=str(len(projects)),
+  homeFeatured=render_home_featured(language, ''),
   filters=''.join(f'<button type="button" aria-controls="work-projects" aria-pressed="{str(i == 0).lower()}">{copy(tag)}</button>' for i, tag in enumerate(tags)),
   projects=''.join(card(i, project, language) for i, project in enumerate(projects)),
   modes=''.join(f'<button data-disciplinary="{i}" aria-pressed="{str(not i).lower()}"><span>0{i+1}</span>{copy(discipline[0])}</button>' for i, discipline in enumerate(disciplines)),
