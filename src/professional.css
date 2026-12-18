@@ -47,37 +47,20 @@ footer { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 32px; fo
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.hero { padding-bottom: clamp(24px, 5vw, 66px); }
-.featured {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 12px;
-}
-.feature {
-  --art-height: clamp(84px, 9.5vw, 128px);
-  position: relative;
-  display: grid;
-  align-content: end;
-  gap: .55rem;
-  padding: calc(var(--art-height) + 12px) clamp(16px, 3vw, 32px) clamp(16px, 2vw, 28px);
-  border: 1px solid #676866;
-  min-height: 158px;
-  overflow-wrap: anywhere;
-  text-decoration: none;
+.project-illustration {
+  margin: 1.1rem 0 0;
   background: #1b2226;
+  color: #d7dad8;
 }
-.feature:hover, .feature:focus-visible { border-color: var(--accent); }
-.feature strong { font-size: clamp(1.45rem, 3vw, 2.45rem); letter-spacing: -.05em; line-height: 1.06; }
-.feature span { max-width: 46ch; }
-.feature .feature-role { font: 650 .82rem/1.35 Manrope, sans-serif; color: #ff9a76; padding-inline-end: 1.6rem; }
-.feature .feature-arrow { position: absolute; top: .8rem; right: 1rem; color: #ff9a76; }
-.feature-brighton {
-  --art-height: clamp(140px, 27vw, 400px);
-  grid-row: span 2;
-  min-height: 300px;
-  border-top: 3px solid var(--accent);
+.project-illustration .feature-visual {
+  display: block;
+  width: 100%;
+  height: clamp(95px, 14vw, 170px);
 }
-.feature-brighton strong { font-size: clamp(2rem, 5vw, 4.2rem); }
+.project-illustration figcaption {
+  padding: .35rem .7rem;
+  font-size: .75rem;
+}
 #projects .categories { padding-block: 24px 0; }
 #projects .categories a { border-color: #686966; }
 #projects .categories a:hover { background: var(--ink); color: var(--paper); }
@@ -99,33 +82,6 @@ footer { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 32px; fo
 .video-frame { aspect-ratio: 16 / 9; background: var(--ink); }
 .video-frame iframe { width: 100%; height: 100%; border: 0; }
 .video-external { display: inline-block; margin-top: .65rem; }
-@media (max-width: 640px) {
-  .featured { grid-template-columns: minmax(0, 1fr); }
-  .feature { min-height: 178px; }
-  .feature-brighton { grid-row: auto; min-height: 232px; }
-}
-
-/* Keep the lower part of each schematic clear for project text. */
-.feature { isolation: isolate; overflow: hidden; }
-.feature::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: var(--art-height);
-  z-index: 1;
-  background: linear-gradient(0deg, #1b2226, transparent 43%);
-}
-.feature > :not(.feature-visual) { position: relative; z-index: 2; }
-.feature .feature-arrow { position: absolute; }
-.feature .feature-visual {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: var(--art-height);
-  pointer-events: none;
-}
-.hero .feature-art-note { color: #b7c1c5; font-size: .75rem; margin: .75rem 0 0; }
-
 .catalogue-heading {
   display: flex;
   flex-wrap: wrap;

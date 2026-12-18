@@ -120,7 +120,6 @@
   "Career timeline": "Trayectoria profesional",
   "Professional<br>projects": "Proyectos<br>profesionales",
   "My work in transport modelling, live traffic operations and mobility data.": "Mi trabajo en modelización del transporte, gestión del tráfico en tiempo real y datos de movilidad.",
-  "Featured projects": "Proyectos destacados",
   "Explore the projects": "Explorar los proyectos",
   "Project types": "Tipos de proyecto",
   "Fusion for Abu Dhabi Mobility": "Fusion para Abu Dhabi Mobility",
@@ -278,9 +277,6 @@
   "Civil Engineer": "Ingeniero civil",
   "I designed access roads for wind farms, checking that construction vehicles and equipment could reach each site.": "Diseñé accesos a parques eólicos y comprobé que los vehículos y equipos de obra pudieran llegar a cada emplazamiento.",
   "Norvento wind energy coverage (context)": "Cobertura sobre la energía eólica de Norvento (contexto)",
-  "I led the modelling for a real-time digital twin designed to improve bus reliability.": "Lideré la modelización de un gemelo digital en tiempo real para mejorar la fiabilidad de los autobuses.",
-  "I led delivery of a mobility data platform for forecasting and operational reporting.": "Lideré la entrega de una plataforma de datos de movilidad para previsiones e informes operativos.",
-  "I manage the maintenance project for Wiesbaden’s live traffic forecasting system.": "Gestiono el mantenimiento del sistema de previsión de tráfico en tiempo real de Wiesbaden.",
   "Aimsun · United Kingdom": "Aimsun · Reino Unido",
   "Aimsun · Barcelona, Spain": "Aimsun · Barcelona, España",
   "Aimsun · Germany": "Aimsun · Alemania",
@@ -336,7 +332,6 @@
   "Traffic readings": "Datos de tráfico",
   "Route options": "Rutas alternativas",
   "Signal plan": "Plan semafórico",
-  "Illustrative diagrams": "Esquemas ilustrativos",
   "Projects": "Proyectos",
   "Approach": "Método",
   "Experiments": "Experimentos",
@@ -351,5 +346,6 @@
   "About me": "Sobre mí",
   "Try the same approach on a smaller scale. Change an assumption and see what happens in the model.": "Prueba el mismo método a menor escala. Cambia una hipótesis y observa qué ocurre en el modelo.",
   "Switch between buildings, streets and traffic flows to see three views of the same model.": "Cambia entre edificios, calles y flujos de tráfico para ver tres caras del mismo modelo.",
-  "I use traffic models and mobility data to assess changes to transport networks.": "Uso modelos de tráfico y datos de movilidad para evaluar cambios en las redes de transporte."
+  "I use traffic models and mobility data to assess changes to transport networks.": "Uso modelos de tráfico y datos de movilidad para evaluar cambios en las redes de transporte.",
+  "Illustrative diagram": "Esquema ilustrativo"
 }

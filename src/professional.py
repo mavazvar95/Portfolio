@@ -51,37 +51,25 @@ GROUPS = [
 ]
 
 
-FEATURED = [
-    ('brighton-hove', 'brighton', 'Brighton & Hove', 'Lead Transport Modeller',
-     'I led the modelling for a real-time digital twin designed to improve bus reliability.'),
-    ('abu-dhabi', 'fusion', 'Fusion Engine · Abu Dhabi', 'Analytics project lead',
-     'I led delivery of a mobility data platform for forecasting and operational reporting.'),
-    ('wiesbaden', 'wiesbaden', 'Wiesbaden', 'Project Manager · Aimsun Live Maintenance',
-     'I manage the maintenance project for Wiesbaden’s live traffic forecasting system.'),
-]
-
-
-def render_featured(language):
-    return '\n'.join(
-        f'''<a href="#{slug}" class="feature feature-{style}">
-          {featured_diagram(style)}
-          <span class="feature-role">{escape(translate(role, language))}</span>
-          <strong>{escape(translate(title, language))}</strong>
-          <span>{escape(translate(description, language))}</span>
-          <span class="feature-arrow" aria-hidden="true">↘</span>
-        </a>'''
-        for slug, style, title, role, description in FEATURED
-    )
+FEATURED = {
+    'brighton-hove': 'brighton',
+    'abu-dhabi': 'fusion',
+    'wiesbaden': 'wiesbaden',
+}
 
 
 def render_home_featured(language, prefix):
-    return '\n'.join(
-        f'<a class="home-project" href="{prefix}professional-projects.html#{slug}">'
-        f'{featured_diagram(style)}'
-        f'<span><strong>{escape(translate(title, language))}</strong>'
-        f'<small>{escape(translate(role, language))}</small></span></a>'
-        for slug, style, title, role, _ in FEATURED
-    )
+    cases = {case[0]: case for _, _, group in GROUPS for case in group}
+    links = []
+    for slug, style in FEATURED.items():
+        _, title, _, role, _, _ = cases[slug]
+        links.append(
+            f'<a class="home-project" href="{prefix}professional-projects.html#{slug}">'
+            f'{featured_diagram(style)}'
+            f'<span><strong>{escape(translate(title, language))}</strong>'
+            f'<small>{escape(translate(role, language))}</small></span></a>'
+        )
+    return '\n'.join(links)
 
 
 def render_case(case, language):
@@ -93,11 +81,18 @@ def render_case(case, language):
     trigger = ''
     if slug == 'abu-dhabi':
         trigger = f'\n      <button class="video-trigger" type="button" aria-haspopup="dialog" hidden>{escape(translate("Play the Pixonal video", language))}</button>'
+    illustration = ''
+    if slug in FEATURED:
+        caption = escape(translate('Illustrative diagram', language))
+        illustration = (
+            f'\n      <figure class="project-illustration">{featured_diagram(FEATURED[slug])}'
+            f'<figcaption>{caption}</figcaption></figure>'
+        )
     return f'''<article class="project" id="{escape(slug)}">
       <p class="context">{escape(translate(context, language))}</p>
       <h3>{escape(translate(title, language))}</h3>
       <p class="role">{escape(translate(role, language))}</p>
-      <p>{escape(translate(description, language))}</p>{trigger}{link}
+      <p>{escape(translate(description, language))}</p>{illustration}{trigger}{link}
     </article>'''
 
 
@@ -115,7 +110,6 @@ def write_professional_page(language, output):
     page = localize(Path('src/professional.html').read_text(), language)
     replacements = {
         'categories': navigation,
-        'featured': render_featured(language),
         'groups': '\n'.join(sections),
         'language': language,
         'languageLinks': language_links(language, filename),
