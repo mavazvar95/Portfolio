@@ -328,5 +328,12 @@
   "Simulation shows how different routes could redistribute traffic across the network.": "La simulación permite ver cómo se redistribuiría el tráfico con distintos itinerarios.",
   "Operators compare the options and select a response, such as changing the signal timings.": "Los operadores comparan las opciones y eligen una respuesta, como ajustar los tiempos de los semáforos.",
   "Act": "Actuar",
-  "Operational decisions": "Decisiones operativas"
+  "Operational decisions": "Decisiones operativas",
+  "Play animation": "Reproducir animación",
+  "Pause animation": "Pausar animación",
+  "Replay animation": "Repetir animación",
+  "Animation progress": "Progreso de la animación",
+  "Traffic readings": "Datos de tráfico",
+  "Route options": "Rutas alternativas",
+  "Signal plan": "Plan semafórico"
 }

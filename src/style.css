@@ -1161,3 +1161,50 @@ canvas {
   min-height: 3.2em;
 }
 @media (max-width: 750px) { .traffic-flow-inner { grid-template-columns: 1fr; } }
+
+.traffic-flow-player {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: -4px 0 12px;
+}
+.traffic-flow-play {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 154px;
+  gap: 7px;
+  padding-inline: 8px;
+  border: 1px solid #676866;
+  color: #f8f6f1;
+  font-size: 13px;
+  font-weight: 650;
+}
+.traffic-flow-play:hover { border-color: #ff9a76; text-decoration: none; }
+.traffic-flow-play::before {
+  content: "";
+  width: 9px;
+  height: 11px;
+  flex: none;
+  background: #ff9a76;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.traffic-flow-play[data-playing]::before {
+  border-right: 3px solid #ff9a76;
+  clip-path: none;
+  background: linear-gradient(90deg, #ff9a76 3px, transparent 3px);
+}
+.traffic-flow-player progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 0;
+  background: #3d4244;
+  accent-color: var(--accent);
+}
+.traffic-flow-player progress::-webkit-progress-bar { background: #3d4244; }
+.traffic-flow-player progress::-webkit-progress-value { background: var(--accent); }
+.traffic-flow-player progress::-moz-progress-bar { background: var(--accent); }
+.traffic-flow-time { color: #cececb; font: 11px Plex, monospace; }

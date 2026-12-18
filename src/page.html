@@ -50,12 +50,20 @@ fastest = <strong>min</strong>(times, key=times.get)</code></pre>
         <canvas aria-hidden="true" width="640" height="300"></canvas>
         <figcaption>[[t:Illustrative network]]</figcaption>
       </figure>
+      <div class="traffic-flow-player" hidden>
+        <button type="button" class="traffic-flow-play">[[t:Play animation]]</button>
+        <progress max="12000" value="0" aria-label="[[t:Animation progress]]"></progress>
+        <span class="traffic-flow-time" aria-hidden="true">0:00 / 0:12</span>
+      </div>
       <ol class="traffic-flow-steps">
         <li><button type="button" aria-pressed="true" disabled
+          data-map-label="[[t:Traffic readings]]"
           data-caption="[[t:Traffic readings show what is happening on the approaches to the junction.]]"><span>[[t:Observe]]</span>[[t:Live traffic data]]</button></li>
         <li><button type="button" aria-pressed="false" disabled
+          data-map-label="[[t:Route options]]"
           data-caption="[[t:Simulation shows how different routes could redistribute traffic across the network.]]"><span>[[t:Predict]]</span>[[t:Traffic simulation]]</button></li>
         <li><button type="button" aria-pressed="false" disabled
+          data-map-label="[[t:Signal plan]]"
           data-caption="[[t:Operators compare the options and select a response, such as changing the signal timings.]]"><span>[[t:Act]]</span>[[t:Operational decisions]]</button></li>
       </ol>
       <p class="traffic-flow-caption" role="status" hidden></p>
