@@ -48,17 +48,42 @@ GROUPS = [
 ]
 
 
+FEATURED = [
+    ('brighton-hove', 'brighton', 'Brighton & Hove', 'Lead Transport Modeller',
+     'I led the modelling for a real-time digital twin designed to improve bus reliability.'),
+    ('abu-dhabi', 'fusion', 'Fusion Engine · Abu Dhabi', 'Analytics project lead',
+     'I led delivery of a mobility data platform for forecasting and operational reporting.'),
+    ('wiesbaden', 'wiesbaden', 'Wiesbaden', 'Project Manager · Aimsun Live Maintenance',
+     'I manage the maintenance project for Wiesbaden’s live traffic forecasting system.'),
+]
+
+
+def render_featured():
+    return '\n'.join(
+        f'''<a href="#{slug}" class="feature feature-{style}">
+          <span class="feature-role">{escape(role)}</span>
+          <strong>{escape(title)}</strong>
+          <span>{escape(description)}</span>
+          <span class="feature-arrow" aria-hidden="true">↘</span>
+        </a>'''
+        for slug, style, title, role, description in FEATURED
+    )
+
+
 def render_case(case):
     slug, title, context, role, description, source = case
     link = ''
     if source:
         label, href = source
         link = f'\n      <a class="source" href="{escape(href)}">{escape(label)} <span aria-hidden="true">↗</span></a>'
+    trigger = ''
+    if slug == 'abu-dhabi':
+        trigger = '\n      <button class="video-trigger" type="button" aria-haspopup="dialog" hidden>Play the Pixonal video</button>'
     return f'''<article class="project" id="{escape(slug)}">
       <p class="context">{escape(context)}</p>
       <h3>{escape(title)}</h3>
       <p class="role">{escape(role)}</p>
-      <p>{escape(description)}</p>{link}
+      <p>{escape(description)}</p>{trigger}{link}
     </article>'''
 
 
@@ -72,6 +97,7 @@ def write_professional_page():
       <div class="grid">{cards}</div>
     </section>''')
     page = Path('src/professional.html').read_text()
-    page = page.replace('@@categories', navigation).replace('@@groups', '\n'.join(sections))
+    page = page.replace('@@categories', navigation).replace('@@featured', render_featured()).replace('@@groups', '\n'.join(sections))
     Path('docs/professional-projects.html').write_text(page)
     Path('docs/professional.css').write_text(Path('src/professional.css').read_text())
+    Path('docs/professional.js').write_text(Path('src/professional.js').read_text())

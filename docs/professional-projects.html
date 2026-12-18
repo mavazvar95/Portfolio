@@ -7,6 +7,7 @@
   <meta name="description" content="Professional projects by Miguel Ángel Vázquez Varela across transport modelling, traffic operations, data analytics and mobility research.">
   <title>Professional projects · Miguel Ángel Vázquez Varela</title>
   <link rel="stylesheet" href="professional.css">
+  <script src="professional.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -21,10 +22,28 @@
       <div class="wrap">
         <h1>Professional<br>projects<span>.</span></h1>
         <p>My work in transport modelling, live traffic operations and mobility data.</p>
-        <nav class="categories" aria-label="Project types"><a href="#modelling">Modelling &amp; simulation</a><a href="#operations">Live traffic operations</a><a href="#analytics">Data platforms &amp; forecasting</a><a href="#research">Safety &amp; mobility research</a><a href="#planning">Transport planning &amp; engineering</a></nav>
+        <div class="featured" aria-label="Featured projects"><a href="#brighton-hove" class="feature feature-brighton">
+          <span class="feature-role">Lead Transport Modeller</span>
+          <strong>Brighton &amp; Hove</strong>
+          <span>I led the modelling for a real-time digital twin designed to improve bus reliability.</span>
+          <span class="feature-arrow" aria-hidden="true">↘</span>
+        </a>
+<a href="#abu-dhabi" class="feature feature-fusion">
+          <span class="feature-role">Analytics project lead</span>
+          <strong>Fusion Engine · Abu Dhabi</strong>
+          <span>I led delivery of a mobility data platform for forecasting and operational reporting.</span>
+          <span class="feature-arrow" aria-hidden="true">↘</span>
+        </a>
+<a href="#wiesbaden" class="feature feature-wiesbaden">
+          <span class="feature-role">Project Manager · Aimsun Live Maintenance</span>
+          <strong>Wiesbaden</strong>
+          <span>I manage the maintenance project for Wiesbaden’s live traffic forecasting system.</span>
+          <span class="feature-arrow" aria-hidden="true">↘</span>
+        </a></div>
       </div>
     </div>
     <div class="wrap" id="projects">
+      <nav class="categories" aria-label="Project types"><a href="#modelling">Modelling &amp; simulation</a><a href="#operations">Live traffic operations</a><a href="#analytics">Data platforms &amp; forecasting</a><a href="#research">Safety &amp; mobility research</a><a href="#planning">Transport planning &amp; engineering</a></nav>
       <section class="group" id="modelling" aria-labelledby="modelling-title">
       <h2 id="modelling-title">Modelling &amp; simulation</h2>
       <div class="grid"><article class="project" id="brighton-hove">
@@ -66,6 +85,7 @@
       <h3>Fusion Engine · Abu Dhabi</h3>
       <p class="role">Analytics project lead</p>
       <p>I led the design and implementation of a centralised mobility data platform. The work brought together operational KPIs, Parquet datasets, traffic forecasts and automated dashboards. I coordinated stakeholders and mentored junior analysts.</p>
+      <button class="video-trigger" type="button" aria-haspopup="dialog" hidden>Play the Pixonal video</button>
       <a class="source" href="https://vimeo.com/1024637892">Watch the Fusion project video by Pixonal <span aria-hidden="true">↗</span></a>
     </article>
 <article class="project" id="cps">
@@ -112,6 +132,14 @@
     </section>
     </div>
   </main>
+  <dialog id="fusion-video" aria-labelledby="fusion-video-title">
+    <div class="video-top">
+      <h2 id="fusion-video-title">Fusion for Abu Dhabi Mobility</h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="video-frame"></div>
+    <a class="video-external" href="https://vimeo.com/1024637892">Watch on Vimeo <span aria-hidden="true">↗</span></a>
+  </dialog>
   <footer class="wrap">
     <a href="./#work">Explore personal projects <span aria-hidden="true">↗</span></a>
     <a href="./">Back to portfolio <span aria-hidden="true">↗</span></a>

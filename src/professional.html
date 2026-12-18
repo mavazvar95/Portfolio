@@ -7,6 +7,7 @@
   <meta name="description" content="Professional projects by Miguel Ángel Vázquez Varela across transport modelling, traffic operations, data analytics and mobility research.">
   <title>Professional projects · Miguel Ángel Vázquez Varela</title>
   <link rel="stylesheet" href="professional.css">
+  <script src="professional.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -21,13 +22,22 @@
       <div class="wrap">
         <h1>Professional<br>projects<span>.</span></h1>
         <p>My work in transport modelling, live traffic operations and mobility data.</p>
-        <nav class="categories" aria-label="Project types">@@categories</nav>
+        <div class="featured" aria-label="Featured projects">@@featured</div>
       </div>
     </div>
     <div class="wrap" id="projects">
+      <nav class="categories" aria-label="Project types">@@categories</nav>
       @@groups
     </div>
   </main>
+  <dialog id="fusion-video" aria-labelledby="fusion-video-title">
+    <div class="video-top">
+      <h2 id="fusion-video-title">Fusion for Abu Dhabi Mobility</h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="video-frame"></div>
+    <a class="video-external" href="https://vimeo.com/1024637892">Watch on Vimeo <span aria-hidden="true">↗</span></a>
+  </dialog>
   <footer class="wrap">
     <a href="./#work">Explore personal projects <span aria-hidden="true">↗</span></a>
     <a href="./">Back to portfolio <span aria-hidden="true">↗</span></a>

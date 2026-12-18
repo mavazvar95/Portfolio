@@ -43,3 +43,61 @@ footer { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 32px; fo
 @media (max-width: 640px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.hero { padding-bottom: clamp(24px, 5vw, 66px); }
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.feature {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: .55rem;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid #676866;
+  min-height: 158px;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  background: #222426;
+}
+.feature:hover, .feature:focus-visible { border-color: var(--accent); }
+.feature strong { font-size: clamp(1.45rem, 3vw, 2.45rem); letter-spacing: -.05em; line-height: 1.06; }
+.feature span { max-width: 46ch; }
+.feature .feature-role { font: 650 .82rem/1.35 Manrope, sans-serif; color: #ff9a76; padding-inline-end: 1.6rem; }
+.feature .feature-arrow { position: absolute; top: .8rem; right: 1rem; color: #ff9a76; }
+.feature-brighton {
+  grid-row: span 2;
+  min-height: 300px;
+  background:
+    linear-gradient(0deg, #242629 5%, transparent 100%),
+    repeating-linear-gradient(133deg, transparent 0 24px, #3f4244 25px 26px, transparent 27px 48px), #292a2b;
+  border-top: 3px solid var(--accent);
+}
+.feature-brighton strong { font-size: clamp(2rem, 5vw, 4.2rem); }
+#projects .categories { padding-block: 24px 0; }
+#projects .categories a { border-color: #686966; }
+#projects .categories a:hover { background: var(--ink); color: var(--paper); }
+.video-trigger, .video-top button {
+  color: var(--paper);
+  background: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 750;
+  border: 1px solid var(--ink);
+  padding: .5rem .85rem;
+  cursor: pointer;
+}
+.video-trigger:not([hidden]) { display: block; margin-top: 1rem; }
+#fusion-video { width: min(840px, calc(100vw - 32px)); max-height: 90vh; padding: 16px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+#fusion-video::backdrop { background: rgb(0 0 0 / .76); }
+.video-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; margin-bottom: 12px; }
+.video-top h2 { font-size: clamp(1rem, 3vw, 1.5rem); margin: 0; }
+.video-frame { aspect-ratio: 16 / 9; background: var(--ink); }
+.video-frame iframe { width: 100%; height: 100%; border: 0; }
+.video-external { display: inline-block; margin-top: .65rem; }
+@media (max-width: 640px) {
+  .featured { grid-template-columns: minmax(0, 1fr); }
+  .feature-brighton { grid-row: auto; min-height: 210px; }
+}
