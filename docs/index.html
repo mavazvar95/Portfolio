@@ -1846,8 +1846,9 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
 #introCopy,#codeDemo{grid-area:1/1}
 #introCopy{transition:none}
 #tryCode span{font:600 16px Plex,monospace;color:#ff8959;margin-right:6px}
+#tryCode{min-height:44px}
 #tryCode:hover,#sceneStep:hover{color:#ff8959}
-#sceneStep{font:inherit;text-transform:uppercase;letter-spacing:inherit;margin-left:auto}
+#sceneStep{font:650 13px Manrope,Arial,sans-serif;letter-spacing:normal;margin-left:auto;min-height:44px}
 #explain{font-size:17px;margin:0 0 42px}
 #codeDemo{opacity:0;width:min(42vw,540px)}
 #codeDemo h2{font:570 min(4.6vw,7.8svh)/1.02 Manrope;letter-spacing:-.07em;margin:22px 0 13px}
@@ -1872,7 +1873,7 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
 }
 @media(max-width:760px){
  #home .rail{gap:10px}
- #sceneStep{font-size:9px;letter-spacing:0}
+ #sceneStep{font-size:12px}
  #home .waveActions{gap:12px}
  #home .waveActions a{font-size:9px}
  #codeDemo{width:100%;margin-top:-1.6svh}
@@ -1883,7 +1884,7 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
  .inputs{margin-bottom:12px}
  #tryCode{font-size:12px}
 }
-@media(max-width:390px){#sceneStep{font-size:8px}#home .waveActions{gap:8px}}
+@media(max-width:390px){#home .waveActions{gap:8px}}
 @media(max-height:650px){.opening #home{top:min(0px,100svh - 620px)}}
 #home .story{grid-template-columns:minmax(0,1fr)}
 #home .chapter,#codeDemo{min-width:0}
@@ -1897,7 +1898,7 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
  #codeDemo .editor{font-size:9.6px}
  #codeDemo .inputs label,#minuteLabel{font-size:11px}
  #home .chapter h1{font-size:12vw}
- #home .choices{gap:10px}
+ #home .choices{gap:10px;flex-wrap:wrap}
  #home .button{padding:10px 12px}
 }
 </style><noscript><style>.opening{height:auto!important}#codeDemo,#sceneStep,#tryCode,#explain{display:none!important}.study,#waveControl,.modelStack,.selector,.caseOpen,.linked,.evidence{display:none!important}.desk{display:block!important}.skill{margin:25px 0}.journey{height:auto;min-height:0}.stage{position:relative}.rail,.key,.corner,.sandbox{display:none!important}@media(max-width:850px){header{position:relative}header>.wrap{height:auto;display:block;padding:18px 0}nav.flex{display:flex;position:static;flex-direction:row;flex-wrap:wrap;box-shadow:none;padding-bottom:0}#menu{display:none}.hero{min-height:0;padding:60px 0}}</style></noscript></head>
@@ -1912,7 +1913,7 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
 <div class="over"><i></i>Transport modeller　/　Barcelona</div>
 <h1>Miguel Ángel<br><em>Vázquez Varela</em></h1>
 <p>At <strong>Aimsun</strong>, I build traffic models and write Python tools to explore how changes to city streets affect everyday journeys.</p>
-<div class="choices"><a class="button" href="#work">View projects ↓</a><button id="tryCode"><span>&lt;/&gt;</span> See the code ↓</button></div>
+<div class="choices"><a class="button" href="#work">View projects ↓</a><button id="tryCode"><span>&lt;/&gt;</span> Try the demo</button></div>
 </div>
 <div id="codeDemo" inert>
 <div class="over"><i></i>Python　/　Illustrative commute</div>
@@ -1933,7 +1934,7 @@ fastest = <strong>min</strong>(times, key=times.get)</code></pre>
 </div>
 <div class="rail wrap">
 <div class="waveActions"><a href="https://github.com/mavazvar95">GitHub <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a><a href="https://www.linkedin.com/in/miguel-%C3%A1ngel-v%C3%A1zquez-varela-0a9744127/">LinkedIn <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div>
-<button id="sceneStep">01　/　02　　Scroll to explore ↓</button><button id="waveControl" aria-label="Pause waves"><i></i></button>
+<button id="sceneStep">Commute demo ↓</button><button id="waveControl" aria-label="Pause waves"><i></i></button>
 </div>
 </section></div>
 <section class="traffic-flow" aria-labelledby="traffic-flow-title">
@@ -3437,7 +3438,7 @@ if(!reduce.matches)all('article').forEach(e=>{e.classList.add('waiting');observe
     if(page!==Number(show)){
       page=Number(show);
       intro.inert=show;demo.inert=!show;
-      step.textContent=show?'02 / 02　 Projects ↓':'01 / 02　 Explore ↓';
+      step.textContent=show?'View projects ↓':'Commute demo ↓';
     }
     if(!playing||preference.matches)paint();
   }

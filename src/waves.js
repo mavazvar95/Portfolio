@@ -202,7 +202,7 @@
     if(page!==Number(show)){
       page=Number(show);
       intro.inert=show;demo.inert=!show;
-      step.textContent=show?'02 / 02　 Projects ↓':'01 / 02　 Explore ↓';
+      step.textContent=show?'View projects ↓':'Commute demo ↓';
     }
     if(!playing||preference.matches)paint();
   }

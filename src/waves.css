@@ -139,8 +139,9 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
 #introCopy,#codeDemo{grid-area:1/1}
 #introCopy{transition:none}
 #tryCode span{font:600 16px Plex,monospace;color:#ff8959;margin-right:6px}
+#tryCode{min-height:44px}
 #tryCode:hover,#sceneStep:hover{color:#ff8959}
-#sceneStep{font:inherit;text-transform:uppercase;letter-spacing:inherit;margin-left:auto}
+#sceneStep{font:650 13px Manrope,Arial,sans-serif;letter-spacing:normal;margin-left:auto;min-height:44px}
 #explain{font-size:17px;margin:0 0 42px}
 #codeDemo{opacity:0;width:min(42vw,540px)}
 #codeDemo h2{font:570 min(4.6vw,7.8svh)/1.02 Manrope;letter-spacing:-.07em;margin:22px 0 13px}
@@ -165,7 +166,7 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
 }
 @media(max-width:760px){
  #home .rail{gap:10px}
- #sceneStep{font-size:9px;letter-spacing:0}
+ #sceneStep{font-size:12px}
  #home .waveActions{gap:12px}
  #home .waveActions a{font-size:9px}
  #codeDemo{width:100%;margin-top:-1.6svh}
@@ -176,7 +177,7 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
  .inputs{margin-bottom:12px}
  #tryCode{font-size:12px}
 }
-@media(max-width:390px){#sceneStep{font-size:8px}#home .waveActions{gap:8px}}
+@media(max-width:390px){#home .waveActions{gap:8px}}
 @media(max-height:650px){.opening #home{top:min(0px,100svh - 620px)}}
 #home .story{grid-template-columns:minmax(0,1fr)}
 #home .chapter,#codeDemo{min-width:0}
@@ -190,6 +191,6 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
  #codeDemo .editor{font-size:9.6px}
  #codeDemo .inputs label,#minuteLabel{font-size:11px}
  #home .chapter h1{font-size:12vw}
- #home .choices{gap:10px}
+ #home .choices{gap:10px;flex-wrap:wrap}
  #home .button{padding:10px 12px}
 }
