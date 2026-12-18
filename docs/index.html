@@ -1123,50 +1123,49 @@ canvas {
 .traffic-flow h2 { font-size: clamp(28px, 4vw, 59px); }
 .traffic-flow p { color: #cacac7; max-width: 52ch; }
 .traffic-flow a { text-decoration: underline; text-underline-offset: .25em; font-weight: 650; }
+.traffic-flow-map {
+  position: relative;
+  margin: 0 0 16px;
+  background: #141719;
+}
+.traffic-flow-map canvas {
+  position: static;
+  display: block;
+  height: auto;
+  aspect-ratio: 32 / 15;
+}
+.traffic-flow-map figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  color: #cececb;
+  font-size: 11px;
+}
 .traffic-flow-steps {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.traffic-flow-steps li {
-  position: relative;
-  flex: 1;
+.traffic-flow-steps button {
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
   border-top: 2px solid #676866;
-  padding: 16px 8px 0 0;
+  text-align: left;
+  padding: 8px 4px 8px 0;
   font-size: clamp(12px, 1.3vw, 16px);
+  overflow-wrap: anywhere;
 }
-.traffic-flow-steps li::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.traffic-flow-steps li::after {
-  content: "";
-  position: absolute;
-  inset: -2px 0 auto;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(.24);
-  transform-origin: left;
-}
-.traffic-flow-steps span { display: block; color: #ff9a76; font-size: .84em; margin-bottom: 4px; }
-@keyframes trace-traffic-flow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .traffic-flow-steps li::after {
-      animation: trace-traffic-flow linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 35%;
-    }
-    .traffic-flow-steps li:nth-child(2)::after { animation-range: entry 25% cover 45%; }
-    .traffic-flow-steps li:nth-child(3)::after { animation-range: entry 45% cover 55%; }
-  }
+.traffic-flow-steps button[aria-pressed="true"] { border-color: var(--accent); }
+.traffic-flow-steps button:disabled { cursor: auto; }
+.traffic-flow-steps span { display: block; color: #ff9a76; font-weight: 750; margin-bottom: 4px; }
+.traffic-flow .traffic-flow-caption {
+  font-size: 14px;
+  margin-top: 8px;
+  min-height: 3.2em;
 }
 @media (max-width: 750px) { .traffic-flow-inner { grid-template-columns: 1fr; } }
 
@@ -2000,14 +1999,24 @@ fastest = <strong>min</strong>(times, key=times.get)</code></pre>
   <div class="wrap traffic-flow-inner">
     <div>
       <h2 id="traffic-flow-title">How a traffic digital twin works</h2>
-      <p>In Brighton &amp; Hove, live traffic data feeds a model that forecasts conditions up to an hour ahead. Operators can use those forecasts to act before buses fall further behind.</p>
-      <a href="professional-projects.html#brighton-hove">Explore Brighton &amp; Hove <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+      <p>A traffic digital twin brings live data and simulation together. Operators can anticipate changes in the network, compare responses and decide how to act.</p>
+      <a href="professional-projects.html">See my professional projects <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
     </div>
-    <ol class="traffic-flow-steps">
-      <li><span>Observe</span>Live traffic data</li>
-      <li><span>Predict</span>Traffic simulation</li>
-      <li><span>Act</span>Operational decisions</li>
-    </ol>
+    <div class="traffic-flow-visual">
+      <figure class="traffic-flow-map" hidden>
+        <canvas aria-hidden="true" width="640" height="300"></canvas>
+        <figcaption>Illustrative network</figcaption>
+      </figure>
+      <ol class="traffic-flow-steps">
+        <li><button type="button" aria-pressed="true" disabled
+          data-caption="Traffic readings show what is happening on the approaches to the junction."><span>Observe</span>Live traffic data</button></li>
+        <li><button type="button" aria-pressed="false" disabled
+          data-caption="Simulation shows how different routes could redistribute traffic across the network."><span>Predict</span>Traffic simulation</button></li>
+        <li><button type="button" aria-pressed="false" disabled
+          data-caption="Operators compare the options and select a response, such as changing the signal timings."><span>Act</span>Operational decisions</button></li>
+      </ol>
+      <p class="traffic-flow-caption" role="status" hidden></p>
+    </div>
   </div>
 </section>
 <section class="wrap section" id="work"><div class="kicker">01 / Portfolio</div><h2>Selected work<span>.</span></h2>
@@ -3524,6 +3533,112 @@ if(!reduce.matches)all('article').forEach(e=>{e.classList.add('waiting');observe
   scrollWaves();
   resize();
   sync();
+})();
+
+;(() => {
+  const section = document.querySelector('#traffic-twin');
+  const figure = section.querySelector('.traffic-flow-map');
+  const canvas = figure.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  const caption = section.querySelector('.traffic-flow-caption');
+  const steps = [...section.querySelectorAll('.traffic-flow-steps button')];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mainRoute = new Path2D('M0 235 C130 235 146 160 246 155 S392 188 475 144 S579 93 640 93');
+  const alternative = new Path2D('M97 220 C144 144 202 63 286 73 S374 122 475 144');
+  const crossing = new Path2D('M246 155 C222 208 246 254 276 300 M475 144 C496 198 548 244 640 247');
+  const localRoads = new Path2D(
+    'M36 17 Q59 109 122 179 M0 91 L55 77 L159 103 M187 0 Q205 43 249 77 M94 300 Q111 251 154 216 ' +
+    'M345 0 Q332 54 364 98 M389 300 Q418 248 421 169 M470 0 Q480 53 435 127 ' +
+    'M525 0 L544 76 L617 149 L640 157 M591 180 L568 235 L592 300 M491 217 L467 262 L497 300'
+  );
+  const sensors = [[97, 220], [246, 155], [475, 144]];
+  let frame = 0;
+  let active = 0;
+  let weights = [1, 0, 0];
+
+  function line(path, color, width, dash = []) {
+    context.setLineDash(dash);
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    context.stroke(path);
+    context.setLineDash([]);
+  }
+
+  function point(x, y, radius, color) {
+    context.beginPath();
+    context.arc(x, y, radius, 0, 2 * Math.PI);
+    context.fillStyle = color;
+    context.fill();
+  }
+
+  function draw() {
+    context.setTransform(canvas.width / 640, 0, 0, canvas.height / 300, 0, 0);
+    context.clearRect(0, 0, 640, 300);
+    context.lineCap = 'round';
+    line(localRoads, '#333b40', 2);
+    line(crossing, '#555c61', 3);
+    line(alternative, '#555c61', 3);
+    line(mainRoute, '#717779', 4);
+
+    context.globalAlpha = weights[0];
+    for (const [x, y] of sensors) {
+      point(x, y, 13, '#ff602633');
+      point(x, y, 5, '#ff9a76');
+    }
+
+    context.globalAlpha = weights[1];
+    line(mainRoute, '#ff9a76', 5);
+    line(alternative, '#ffba9d', 4, [6, 8]);
+
+    context.globalAlpha = weights[2];
+    line(mainRoute, '#ff6026', 5);
+    point(475, 144, 14, '#171a1c');
+    point(475, 144, 8, '#ff9a76');
+    context.globalAlpha = 1;
+  }
+
+  function select(index, animated) {
+    active = index;
+    steps.forEach((button, step) => button.setAttribute('aria-pressed', step === index));
+    caption.textContent = steps[index].dataset.caption;
+    cancelAnimationFrame(frame);
+    const target = steps.map((_, step) => Number(step === index));
+
+    if (!animated || reducedMotion.matches) {
+      weights = target;
+      draw();
+      return;
+    }
+
+    const initial = weights;
+    const start = performance.now();
+    function animate(now) {
+      const elapsed = Math.min(1, (now - start) / 420);
+      const progress = elapsed * elapsed * (3 - 2 * elapsed);
+      weights = initial.map((value, step) => value + (target[step] - value) * progress);
+      draw();
+      if (elapsed < 1) frame = requestAnimationFrame(animate);
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  figure.hidden = caption.hidden = false;
+  steps.forEach((button, index) => {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      if (index !== active) select(index, true);
+    });
+  });
+  new ResizeObserver(() => {
+    const ratio = Math.min(devicePixelRatio, 2);
+    canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+    canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+    draw();
+  }).observe(canvas);
+  reducedMotion.addEventListener('change', () => select(active, false));
+  select(0, false);
 })();
 
 ;(() => {

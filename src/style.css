@@ -1116,49 +1116,48 @@ canvas {
 .traffic-flow h2 { font-size: clamp(28px, 4vw, 59px); }
 .traffic-flow p { color: #cacac7; max-width: 52ch; }
 .traffic-flow a { text-decoration: underline; text-underline-offset: .25em; font-weight: 650; }
+.traffic-flow-map {
+  position: relative;
+  margin: 0 0 16px;
+  background: #141719;
+}
+.traffic-flow-map canvas {
+  position: static;
+  display: block;
+  height: auto;
+  aspect-ratio: 32 / 15;
+}
+.traffic-flow-map figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  color: #cececb;
+  font-size: 11px;
+}
 .traffic-flow-steps {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.traffic-flow-steps li {
-  position: relative;
-  flex: 1;
+.traffic-flow-steps button {
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
   border-top: 2px solid #676866;
-  padding: 16px 8px 0 0;
+  text-align: left;
+  padding: 8px 4px 8px 0;
   font-size: clamp(12px, 1.3vw, 16px);
+  overflow-wrap: anywhere;
 }
-.traffic-flow-steps li::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.traffic-flow-steps li::after {
-  content: "";
-  position: absolute;
-  inset: -2px 0 auto;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(.24);
-  transform-origin: left;
-}
-.traffic-flow-steps span { display: block; color: #ff9a76; font-size: .84em; margin-bottom: 4px; }
-@keyframes trace-traffic-flow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .traffic-flow-steps li::after {
-      animation: trace-traffic-flow linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 35%;
-    }
-    .traffic-flow-steps li:nth-child(2)::after { animation-range: entry 25% cover 45%; }
-    .traffic-flow-steps li:nth-child(3)::after { animation-range: entry 45% cover 55%; }
-  }
+.traffic-flow-steps button[aria-pressed="true"] { border-color: var(--accent); }
+.traffic-flow-steps button:disabled { cursor: auto; }
+.traffic-flow-steps span { display: block; color: #ff9a76; font-weight: 750; margin-bottom: 4px; }
+.traffic-flow .traffic-flow-caption {
+  font-size: 14px;
+  margin-top: 8px;
+  min-height: 3.2em;
 }
 @media (max-width: 750px) { .traffic-flow-inner { grid-template-columns: 1fr; } }

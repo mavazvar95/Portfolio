@@ -24,13 +24,10 @@
   "Commute demo ↓": "Demo de viaje ↓",
   "Pause waves": "Pausar las ondas",
   "How a traffic digital twin works": "Cómo funciona un gemelo digital de tráfico",
-  "In Brighton &amp; Hove, live traffic data feeds a model that forecasts conditions up to an hour ahead. Operators can use those forecasts to act before buses fall further behind.": "En Brighton &amp; Hove, los datos de tráfico en tiempo real alimentan un modelo que anticipa las condiciones de circulación con hasta una hora de antelación. Los operadores pueden usar esas previsiones para actuar antes de que aumenten los retrasos de los autobuses.",
-  "Explore Brighton &amp; Hove": "Ver el proyecto de Brighton &amp; Hove",
   "Observe": "Observar",
   "Live traffic data": "Datos de tráfico en tiempo real",
   "Predict": "Predecir",
   "Traffic simulation": "Simulación de tráfico",
-  "Act</span>Operational decisions": "Actuar</span>Decisiones operativas",
   "01 / Portfolio": "01 / Portafolio",
   "Selected work": "Proyectos seleccionados",
   "Filter projects by discipline": "Filtrar proyectos por disciplina",
@@ -323,5 +320,13 @@
   "Work": "Trabajo",
   "Bike": "Bici",
   "Play waves": "Reanudar las ondas",
-  "Fusion for Abu Dhabi Mobility · Pixonal": "Fusion para Abu Dhabi Mobility · Pixonal"
+  "Fusion for Abu Dhabi Mobility · Pixonal": "Fusion para Abu Dhabi Mobility · Pixonal",
+  "A traffic digital twin brings live data and simulation together. Operators can anticipate changes in the network, compare responses and decide how to act.": "Un gemelo digital de tráfico combina datos en tiempo real y simulación. Los operadores pueden anticipar cambios en la red, comparar respuestas y decidir cómo actuar.",
+  "See my professional projects": "Ver mis proyectos profesionales",
+  "Illustrative network": "Red ilustrativa",
+  "Traffic readings show what is happening on the approaches to the junction.": "Los datos de tráfico muestran lo que está ocurriendo en los accesos al cruce.",
+  "Simulation shows how different routes could redistribute traffic across the network.": "La simulación permite ver cómo se redistribuiría el tráfico con distintos itinerarios.",
+  "Operators compare the options and select a response, such as changing the signal timings.": "Los operadores comparan las opciones y eligen una respuesta, como ajustar los tiempos de los semáforos.",
+  "Act": "Actuar",
+  "Operational decisions": "Decisiones operativas"
 }

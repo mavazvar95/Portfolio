@@ -109,7 +109,7 @@ media = {
  'mono': ('mono.woff2', 'font/woff2'),
 }
 styles = '\n'.join(read(name) for name in ('style.css', 'journey.css', 'expertise.css', 'waves.css', 'language.css'))
-scripts = ('ui.js', 'city.js', 'journey.js', 'expertise.js', 'waves.js', 'language.js')
+scripts = ('ui.js', 'city.js', 'journey.js', 'expertise.js', 'waves.js', 'traffic-flow.js', 'language.js')
 arrow='<svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg>'
 
 def render_home(language, standalone=False):
