@@ -21,6 +21,7 @@
     rain=document.querySelector('#rain'), step=document.querySelector('#sceneStep');
   const scenarios=@@scenarios;
   const modes=['Bus','Bike','Metro'];
+  const modeName={Bus:'Bus',Bike:'[[t:Bike]]',Metro:'Metro'};
   let blend=0, selected=[], times={}, page=-1;
   const clamp=x=>Math.min(1,Math.max(0,x));
   const ease=x=>x*x*(3-2*x);
@@ -32,8 +33,8 @@
     document.querySelector('#waitValue').textContent=wait;
     document.querySelector('#minuteLabel').textContent=wait+' min';
     document.querySelector('#weather').textContent=rain.checked?'True':'False';
-    document.querySelector('#winner').textContent='→ '+selected.join(' + ')+' · '+times[best]+' min'+(selected.length>1?' (tie)':' · fastest');
-    slider.setAttribute('aria-valuetext',wait+' minutes');
+    document.querySelector('#winner').textContent='→ '+selected.map(mode => modeName[mode]).join(' + ')+' · '+times[best]+' min'+(selected.length>1?'[[t: (tie)]]':'[[t: · fastest]]');
+    slider.setAttribute('aria-valuetext',wait+'[[t: minutes]]');
     paint();
   }
   slider.oninput=rain.onchange=compute;
@@ -69,9 +70,9 @@
       const [x,y]=point(.5,r,G);
       ctx.font=(small?'11px':'14px')+' Plex, monospace';ctx.textAlign='center';
       ctx.fillStyle=on?'#ffad80':'#f1ede4';
-      ctx.fillText(mode+' · '+times[mode]+' min',x,y-(small?10:16));
+      ctx.fillText(modeName[mode]+' · '+times[mode]+' min',x,y-(small?10:16));
     }
-    for(const [x,name] of [[x0,'Home'],[x0+w,'Work']]){
+    for(const [x,name] of [[x0,'[[t:Home]]'],[x0+w,'[[t:Work]]']]){
       const y=y0+h/2;
       dot(x,y,9,'#f3efe9');dot(x,y,5,'#141516');
       ctx.font='600 '+(small?12:16)+'px Manrope';ctx.fillStyle='#f6f1e8';ctx.fillText(name,x,y+30);
@@ -166,7 +167,7 @@
       frame = requestAnimationFrame(tick);
     }
     button.classList.toggle("still", !playing);
-    button.setAttribute("aria-label", playing ? "Pause waves" : "Play waves");
+    button.setAttribute("aria-label", playing ? "[[t:Pause waves]]" : "[[t:Play waves]]");
     button.title = button.getAttribute("aria-label");
   }
   button.onclick = () => {
@@ -202,7 +203,7 @@
     if(page!==Number(show)){
       page=Number(show);
       intro.inert=show;demo.inert=!show;
-      step.textContent=show?'View projects ↓':'Commute demo ↓';
+      step.textContent=show?'[[t:View projects ↓]]':'[[t:Commute demo ↓]]';
     }
     if(!playing||preference.matches)paint();
   }

@@ -500,7 +500,7 @@ function tick(t) {
 }
 function update() {
   cancelAnimationFrame(frame);
-  let title = running ? "Pause traffic" : "Play traffic";
+  let title = running ? "[[t:Pause traffic]]" : "[[t:Play traffic]]";
   motion.firstElementChild.textContent = title;
   motion.setAttribute("aria-label", title);
   motion.classList.toggle("paused", !running);
@@ -538,8 +538,8 @@ buttons("#views", (_, i) => {
   build();
   draw();
   $("#caption").textContent = [
-    "Building form & street activity",
-    "Street grid & intersections",
-    "Illustrative trips across the river",
+    "[[t:Building form & street activity]]",
+    "[[t:Street grid & intersections]]",
+    "[[t:Illustrative trips across the river]]",
   ][i];
 });

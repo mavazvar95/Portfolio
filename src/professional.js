@@ -7,7 +7,7 @@ if (videoDialog && videoTrigger && typeof videoDialog.showModal === 'function') 
 
   videoTrigger.addEventListener('click', () => {
     const player = document.createElement('iframe')
-    player.title = 'Fusion for Abu Dhabi Mobility · Pixonal'
+    player.title = '[[t:Fusion for Abu Dhabi Mobility · Pixonal]]'
     player.src = 'https://player.vimeo.com/video/1024637892?dnt=1'
     player.allow = 'fullscreen; picture-in-picture'
     player.allowFullscreen = true
@@ -27,7 +27,7 @@ function enableProjectFilters() {
   const groups = [...catalogue.querySelectorAll('.group')]
   const count = document.getElementById('project-count')
   const categories = [
-    { id: '', label: 'All projects' },
+    { id: '', label: '[[t:All projects]]' },
     ...[...navigation.querySelectorAll('a')].map(link => ({
       id: link.hash.slice(1),
       label: link.textContent,
@@ -56,7 +56,7 @@ function enableProjectFilters() {
     categories.forEach(({ id }, index) => {
       buttons[index].setAttribute('aria-pressed', String(id === filter))
     })
-    count.textContent = visible === 1 ? '1 project' : `${visible} projects`
+    count.textContent = visible === 1 ? '[[t:1 project]]' : `[[t:${visible} projects]]`
   }
 
   function applyUrlFilter() {

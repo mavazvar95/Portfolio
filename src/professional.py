@@ -1,7 +1,9 @@
+import re
 from html import escape
 from pathlib import Path
 
 from content import aimsun_work
+from localize import language_links, language_metadata, localize, translate
 
 
 def aimsun_case(index, slug, location):
@@ -58,47 +60,64 @@ FEATURED = [
 ]
 
 
-def render_featured():
+def render_featured(language):
     return '\n'.join(
         f'''<a href="#{slug}" class="feature feature-{style}">
           <span class="feature-visual" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="feature-role">{escape(role)}</span>
-          <strong>{escape(title)}</strong>
-          <span>{escape(description)}</span>
+          <span class="feature-role">{escape(translate(role, language))}</span>
+          <strong>{escape(translate(title, language))}</strong>
+          <span>{escape(translate(description, language))}</span>
           <span class="feature-arrow" aria-hidden="true">↘</span>
         </a>'''
         for slug, style, title, role, description in FEATURED
     )
 
 
-def render_case(case):
+def render_case(case, language):
     slug, title, context, role, description, source = case
     link = ''
     if source:
         label, href = source
-        link = f'\n      <a class="source" href="{escape(href)}">{escape(label)} <span aria-hidden="true">↗</span></a>'
+        link = f'\n      <a class="source" href="{escape(href)}">{escape(translate(label, language))} <span aria-hidden="true">↗</span></a>'
     trigger = ''
     if slug == 'abu-dhabi':
-        trigger = '\n      <button class="video-trigger" type="button" aria-haspopup="dialog" hidden>Play the Pixonal video</button>'
+        trigger = f'\n      <button class="video-trigger" type="button" aria-haspopup="dialog" hidden>{escape(translate("Play the Pixonal video", language))}</button>'
     return f'''<article class="project" id="{escape(slug)}">
-      <p class="context">{escape(context)}</p>
-      <h3>{escape(title)}</h3>
-      <p class="role">{escape(role)}</p>
-      <p>{escape(description)}</p>{trigger}{link}
+      <p class="context">{escape(translate(context, language))}</p>
+      <h3>{escape(translate(title, language))}</h3>
+      <p class="role">{escape(translate(role, language))}</p>
+      <p>{escape(translate(description, language))}</p>{trigger}{link}
     </article>'''
 
 
-def write_professional_page():
-    navigation = ''.join(f'<a href="#{slug}">{escape(title)}</a>' for slug, title, _ in GROUPS)
+def write_professional_page(language, output):
+    navigation = ''.join(f'<a href="#{slug}">{escape(translate(title, language))}</a>' for slug, title, _ in GROUPS)
     sections = []
     for slug, title, cases in GROUPS:
-        cards = '\n'.join(render_case(case) for case in cases)
+        cards = '\n'.join(render_case(case, language) for case in cases)
         sections.append(f'''<section class="group" id="{slug}" aria-labelledby="{slug}-title">
-      <h2 id="{slug}-title">{escape(title)}</h2>
+      <h2 id="{slug}-title">{escape(translate(title, language))}</h2>
       <div class="grid">{cards}</div>
     </section>''')
-    page = Path('src/professional.html').read_text()
-    page = page.replace('@@categories', navigation).replace('@@featured', render_featured()).replace('@@groups', '\n'.join(sections))
-    Path('docs/professional-projects.html').write_text(page)
-    Path('docs/professional.css').write_text(Path('src/professional.css').read_text())
-    Path('docs/professional.js').write_text(Path('src/professional.js').read_text())
+    filename = 'professional-projects.html'
+    assets = '../' if language == 'es' else ''
+    page = localize(Path('src/professional.html').read_text(), language)
+    replacements = {
+        'categories': navigation,
+        'featured': render_featured(language),
+        'groups': '\n'.join(sections),
+        'language': language,
+        'languageLinks': language_links(language, filename),
+        'languageMetadata': language_metadata(language, filename),
+        'professionalCss': assets + 'professional.css',
+        'professionalJs': assets + ('professional-es.js' if language == 'es' else 'professional.js'),
+    }
+    page = re.sub(r'@@(\w+)', lambda match: replacements[match[1]], page)
+    (output / filename).write_text(page)
+    if language == 'en':
+        css = Path('src/professional.css').read_text() + Path('src/language.css').read_text()
+        Path('docs/professional.css').write_text(css)
+    script = localize(Path('src/professional.js').read_text(), language)
+    Path('docs', replacements['professionalJs'].removeprefix('../')).write_text(
+        script + '\n;' + Path('src/language.js').read_text()
+    )

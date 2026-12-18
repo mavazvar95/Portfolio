@@ -1,6 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miguel Ángel Vázquez Varela — Mobility, data & maps</title>
 <meta name="description" content="Transport engineer Miguel Ángel Vázquez Varela explores urban mobility through simulation, spatial analysis, Python and interactive maps.">
+<link rel="canonical" href="https://mavazvar95.github.io/Portfolio/">
+<link rel="alternate" hreflang="en" href="https://mavazvar95.github.io/Portfolio/">
+<link rel="alternate" hreflang="es" href="https://mavazvar95.github.io/Portfolio/es/">
+<link rel="alternate" hreflang="x-default" href="https://mavazvar95.github.io/Portfolio/">
 <meta name="theme-color" content="#141516"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjMTQxNTE2Ij48dGl0bGU+TWlndWVsIMOBbmdlbCBWw6F6cXVleiBWYXJlbGE8L3RpdGxlPjxwYXRoIGQ9Ik0xNi4zIDgyLjBWMTcuMkgyNy4xNkw0OC42OCA2MC41MUw3MC4yIDE3LjJIODEuMDZWODIuMEg2OS43NVY0My4wMkw1MC44NCA4Mi4wSDQ2LjUyTDI3LjYgNDMuMDJWODIuMFoiLz48L3N2Zz4="><style>@font-face {
   font-family: Manrope;
   src: url(manrope.woff2);
@@ -1165,6 +1169,7 @@ canvas {
   }
 }
 @media (max-width: 750px) { .traffic-flow-inner { grid-template-columns: 1fr; } }
+
 header{background:#101112;color:#f6f5f0;border-color:#ffffff20}
 header .brand svg{fill:#f6f5f0}header .socialLink:hover{color:#141516}
 .journey{height:410svh;min-height:2600px;background:#101112;position:relative;color:var(--paper)}
@@ -1244,6 +1249,7 @@ header:has(nav.open){background:#101112}
 @keyframes use-range{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-height:689px) and (min-width:761px){.stage{height:620px;min-height:620px}.chapter h1,.chapter h2{font-size:min(10vw,78px)}}
 @media(max-width:760px){.rail a{padding:10px 0}.chapter h1{letter-spacing:-.071em}}
+
 #expertise {
   background: #121314;
   position: relative;
@@ -1715,6 +1721,7 @@ dialog[open] {
 #skillPanels h3{letter-spacing:-.038em}
 .caseBody p + h3 {margin-top:24px}
 @media(min-width:1101px){#skillPanels{align-self:center}.desk {min-height:min(480px,58vh)}}
+
 #waveField {
   position: absolute;
   inset: 0;
@@ -1805,11 +1812,11 @@ dialog[open] {
     0 0 7px #000,
     0 0 13px #000;
 }
-#home{position:relative;color:var(--paper);background:radial-gradient(ellipse at 76% 50%,#241a16,transparent 42%),#101112;min-height:620px;height:100svh}
-#home .rail{gap:20px}
-#home .waveActions{gap:25px}
-#home .button{border-radius:3px}
-#home .chapter p{max-width:42ch}
+.opening-stage{position:relative;color:var(--paper);background:radial-gradient(ellipse at 76% 50%,#241a16,transparent 42%),#101112;min-height:620px;height:100svh}
+.opening-stage .rail{gap:20px}
+.opening-stage .waveActions{gap:25px}
+.opening-stage .button{border-radius:3px}
+.opening-stage .chapter p{max-width:42ch}
 .study{background:#101112;color:var(--paper)}
 .study summary{padding:24px 0;border-top:1px solid #ffffff44;cursor:pointer}
 .study summary:hover{color:var(--accent)}
@@ -1817,11 +1824,11 @@ dialog[open] {
 .study .stage{position:relative}
 .study #leaveRoute{padding:12px 0}
 @media(max-width:760px){
- #home .story{padding-top:calc(var(--head) + clamp(24px,6svh,70px))}
- #home .chapter h1{font-size:min(12.1vw,76px)}
- #home .chapter p{font-size:clamp(14px,4vw,18px)}
- #home .waveActions{gap:20px}
- #home .rail a{font-size:11px}
+ .opening-stage .story{padding-top:calc(var(--head) + clamp(24px,6svh,70px))}
+ .opening-stage .chapter h1{font-size:min(12.1vw,76px)}
+ .opening-stage .chapter p{font-size:clamp(14px,4vw,18px)}
+ .opening-stage .waveActions{gap:20px}
+ .opening-stage .rail a{font-size:11px}
 }
 @font-face{font-family:News;src:url(italic.woff);font-style:italic;font-display:swap}
 #example{color:#161617;background:#f6f2ec;max-width:min(94vw,630px);padding:clamp(22px,4vw,48px);max-height:88svh;border:0}
@@ -1834,25 +1841,25 @@ dialog[open] {
 #example a{font-weight:700}
 
 header .brand svg{width:48px;height:31px;color:#ff7946}
-#home .chapter{max-width:100%}
-#home .chapter h1{font-size:min(8.7vw,14svh,150px);font-weight:570;line-height:1.04;letter-spacing:-.068em;word-spacing:.04em;margin:3.3vh 0}
-#home .chapter h1 br{display:block}
-#home .chapter h1 em{font:italic 1.03em/.98 News,Georgia,serif;letter-spacing:-.042em;color:#ff8051}
-#home .chapter h1 em:before{content:none}
-#home .chapter p{max-width:43ch;color:#e3e1dc}
-#home .choices .button{border-radius:36px;color:#111;background:#f3efe7}
-#home .choices .button:hover{background:#ffad84}
+.opening-stage .chapter{max-width:100%}
+.opening-stage .chapter h1{font-size:min(8.7vw,14svh,150px);font-weight:570;line-height:1.04;letter-spacing:-.068em;word-spacing:.04em;margin:3.3vh 0}
+.opening-stage .chapter h1 br{display:block}
+.opening-stage .chapter h1 em{font:italic 1.03em/.98 News,Georgia,serif;letter-spacing:-.042em;color:#ff8051}
+.opening-stage .chapter h1 em:before{content:none}
+.opening-stage .chapter p{max-width:43ch;color:#e3e1dc}
+.opening-stage .choices .button{border-radius:36px;color:#111;background:#f3efe7}
+.opening-stage .choices .button:hover{background:#ffad84}
 #explain span{font-size:20px;margin-left:6px;color:#ff8051}
 #explain:hover{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:760px){
- #home .story{padding-top:calc(var(--head) + 4svh)}
- #home .chapter h1{font-size:min(12.7vw,8.4svh);margin:2.6vh 0 2vh}
- #home .chapter p{font-size:clamp(14px,3.8vw,18px)}
- #home .choices{margin-top:16px}
+ .opening-stage .story{padding-top:calc(var(--head) + 4svh)}
+ .opening-stage .chapter h1{font-size:min(12.7vw,8.4svh);margin:2.6vh 0 2vh}
+ .opening-stage .chapter p{font-size:clamp(14px,3.8vw,18px)}
+ .opening-stage .choices{margin-top:16px}
 }
 .opening{height:216svh;min-height:1300px;position:relative;background:#101112}
-.opening #home{position:sticky;top:0;isolation:isolate}
-#home:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;background-image:radial-gradient(#ffe8d659 .8px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(90deg,transparent 26%,black 75%,transparent 103%);opacity:.54}
+.opening-stage{position:sticky;top:0;isolation:isolate}
+.opening-stage:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;background-image:radial-gradient(#ffe8d659 .8px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(90deg,transparent 26%,black 75%,transparent 103%);opacity:.54}
 #introCopy,#codeDemo{grid-area:1/1}
 #introCopy{transition:none}
 #tryCode span{font:600 16px Plex,monospace;color:#ff8959;margin-right:6px}
@@ -1882,10 +1889,10 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
  .inputs,.inputs label{font-size:13px;gap:7px}
 }
 @media(max-width:760px){
- #home .rail{gap:10px}
+ .opening-stage .rail{gap:10px}
  #sceneStep{font-size:12px}
- #home .waveActions{gap:12px}
- #home .waveActions a{font-size:9px}
+ .opening-stage .waveActions{gap:12px}
+ .opening-stage .waveActions a{font-size:9px}
  #codeDemo{width:100%;margin-top:-1.6svh}
  #codeDemo h2{font-size:clamp(29px,8.2vw,42px);margin:10px 0 6px}
  #codeDemo p{font-size:13px;line-height:1.4}
@@ -1894,10 +1901,10 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
  .inputs{margin-bottom:12px}
  #tryCode{font-size:12px}
 }
-@media(max-width:390px){#home .waveActions{gap:8px}}
-@media(max-height:650px){.opening #home{top:min(0px,100svh - 620px)}}
-#home .story{grid-template-columns:minmax(0,1fr)}
-#home .chapter,#codeDemo{min-width:0}
+@media(max-width:390px){.opening-stage .waveActions{gap:8px}}
+@media(max-height:650px){.opening-stage{top:min(0px,100svh - 620px)}}
+.opening-stage .story{grid-template-columns:minmax(0,1fr)}
+.opening-stage .chapter,#codeDemo{min-width:0}
 #codeDemo .inputs{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
 #minutes{width:100%;margin:0}
 #codeDemo h2 em{white-space:nowrap}
@@ -1907,16 +1914,58 @@ header .brand svg{width:48px;height:31px;color:#ff7946}
 @media(max-width:355px){
  #codeDemo .editor{font-size:9.6px}
  #codeDemo .inputs label,#minuteLabel{font-size:11px}
- #home .chapter h1{font-size:12vw}
- #home .choices{gap:10px;flex-wrap:wrap}
- #home .button{padding:10px 12px}
+ .opening-stage .chapter h1{font-size:12vw}
+ .opening-stage .choices{gap:10px;flex-wrap:wrap}
+ .opening-stage .button{padding:10px 12px}
+}
+
+.languages {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.languages a,
+.languages span {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 44px;
+}
+
+.languages [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+header .languages a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+#nav + .languages {
+  margin-inline-start: 10px;
+}
+
+@media (max-width: 450px) {
+  header .quickSocial {
+    margin-inline-end: 10px;
+    padding-inline: 9px;
+  }
+
+  #nav + .languages {
+    margin-inline-start: 6px;
+  }
 }
 </style><noscript><style>.opening{height:auto!important}#codeDemo,#sceneStep,#tryCode,#explain{display:none!important}.study,#waveControl,.modelStack,.selector,.caseOpen,.linked,.evidence{display:none!important}.desk{display:block!important}.skill{margin:25px 0}.journey{height:auto;min-height:0}.stage{position:relative}.rail,.key,.corner,.sandbox{display:none!important}@media(max-width:850px){header{position:relative}header>.wrap{height:auto;display:block;padding:18px 0}nav.flex{display:flex;position:static;flex-direction:row;flex-wrap:wrap;box-shadow:none;padding-bottom:0}#menu{display:none}.hero{min-height:0;padding:60px 0}}</style></noscript></head>
 <body><a class="skip" href="#work">Skip to projects</a>
 <header><div class="wrap flex"><a href="#home" class="brand flex" aria-label="Miguel Ángel Vázquez Varela, home"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 40" stroke="currentColor" stroke-width="1.75"><path fill="none" d="M2 30 C13 29 12 2 22 2 S32 31 42 31 S52 3 62 3"/><path fill="none" d="M2 32 C13 31 12 4 22 4 S32 33 42 33 S52 5 62 5"/><path fill="none" d="M2 34 C13 33 12 6 22 6 S32 35 42 35 S52 7 62 7"/><path fill="none" d="M2 36 C13 35 12 8 22 8 S32 37 42 37 S52 9 62 9"/></svg></a>
 <a class="quickSocial" href="https://www.linkedin.com/in/miguel-%C3%A1ngel-v%C3%A1zquez-varela-0a9744127/">LinkedIn <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a><button id="menu" aria-controls="nav" aria-expanded="false">Menu +</button>
-<nav id="nav" class="flex" aria-label="Portfolio"><a href="#about">About</a><a href="#work">Personal work</a><a href="professional-projects.html">Professional work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#play">Playground</a><a href="#contact">Contact</a><a class="socialLink" href="https://www.linkedin.com/in/miguel-%C3%A1ngel-v%C3%A1zquez-varela-0a9744127/">LinkedIn <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></nav></div></header>
-<main><div class="opening"><section id="home" class="stage" aria-label="Introduction">
+<nav id="nav" class="flex" aria-label="Portfolio"><a href="#about">About</a><a href="#work">Personal work</a><a href="professional-projects.html">Professional work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#play">Playground</a><a href="#contact">Contact</a><a class="socialLink" href="https://www.linkedin.com/in/miguel-%C3%A1ngel-v%C3%A1zquez-varela-0a9744127/">LinkedIn <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></nav><div class="languages" role="group" aria-label="Language"><span lang="en" aria-current="true" aria-label="English">EN</span><a class="other-language" href="es/" lang="es" hreflang="es" aria-label="Español">ES</a></div></div></header>
+<main><div class="opening" id="home"><section class="stage opening-stage" aria-label="Introduction">
 <canvas id="waveField" aria-hidden="true"></canvas>
 <div class="wrap story">
 <div class="chapter active" id="introCopy">
@@ -1947,7 +1996,7 @@ fastest = <strong>min</strong>(times, key=times.get)</code></pre>
 <button id="sceneStep">Commute demo ↓</button><button id="waveControl" aria-label="Pause waves"><i></i></button>
 </div>
 </section></div>
-<section class="traffic-flow" aria-labelledby="traffic-flow-title">
+<section id="traffic-twin" class="traffic-flow" aria-labelledby="traffic-flow-title">
   <div class="wrap traffic-flow-inner">
     <div>
       <h2 id="traffic-flow-title">How a traffic digital twin works</h2>
@@ -2045,7 +2094,7 @@ fastest = <strong>min</strong>(times, key=times.get)</code></pre>
 </div>
 </section>
 </details>
-<section class="sandbox hero"><div class="wrap"><div class="kicker">Visual experiment / synthetic city</div><h2>Street level<span>.</span></h2></div><div class="model"><div id="scene"><canvas hidden role="img" aria-label="Illustrative city with animated traffic on a bridge"></canvas></div>
+<section id="street-level" class="sandbox hero"><div class="wrap"><div class="kicker">Visual experiment / synthetic city</div><h2>Street level<span>.</span></h2></div><div class="model"><div id="scene"><canvas hidden role="img" aria-label="Illustrative city with animated traffic on a bridge"></canvas></div>
 <div class="modes flex"><div id="views" role="group" aria-label="City layers"><button aria-pressed="true">City</button><button aria-pressed="false">Network</button><button aria-pressed="false">Flows</button></div><span class="meta" aria-live="polite" id="caption">Building form &amp; street activity</span></div></div>
 <div class="wrap hud flex" hidden><div class="tag">Fig. 01 &nbsp; / &nbsp; Synthetic city</div>
 <div class="flex dial"><label for="clock">Time of day</label><input id="clock" type="range" min="0" max="23" value="15" aria-label="Illustrative time of day"><output for="clock">15:00</output><button aria-label="Pause traffic" id="motion"><span hidden></span><i></i></button></div>
@@ -2061,7 +2110,7 @@ menuEl.onclick=()=>toggle(!navEl.classList.contains('open'))
 navEl.onclick=()=>toggle(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl.classList.contains('open')){toggle(false);menuEl.focus()}})
 document.querySelector('header').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))toggle(false)}
-const links=[...navEl.querySelectorAll('a[href^="#"]')],sections=[...document.querySelectorAll('section[id],footer')]
+const links=[...navEl.querySelectorAll('a[href^="#"]')],sections=[...document.querySelectorAll('section[id]:not(#traffic-twin,#street-level),footer')]
 function locationMark(){
  const id=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3?'contact':sections.filter(e=>e.getBoundingClientRect().top<=innerHeight*.32).at(-1)?.id
  for(const a of links)if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
@@ -2095,7 +2144,7 @@ buttons('#ranges',b=>{
   if(!row.hidden){
    row.classList.toggle('longest',legs[i]===Math.max(...legs))
    row.querySelector('i').style.width=legs[i]/3.5+'%'
-   row.lastElementChild.textContent=legs[i].toFixed(1)+' km'
+   row.lastElementChild.textContent=legs[i].toLocaleString(document.documentElement.lang,{minimumFractionDigits:1,maximumFractionDigits:1})+' km'
   }
  })
 })
@@ -2114,7 +2163,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 document.querySelector('#explain').onclick=()=>document.querySelector('#example').showModal()
 document.querySelector('#researchLink').onclick=()=>document.querySelector('#example').close()
 
-const $ = (q) => document.querySelector(q),
+;const $ = (q) => document.querySelector(q),
   hero = $(".hero"),
   canvas = $("#scene canvas"),
   ctx = canvas.getContext("2d"),
@@ -2717,7 +2766,7 @@ function render(){
   const x=X(815),y=Y(748)
   g.globalCompositeOperation='source-over'
   g.fillStyle='#111416';g.fillRect(x,y,350*z,186*z)
-  g.globalCompositeOperation='screen' 
+  g.globalCompositeOperation='screen'
   g.drawImage(canary,x,y,350*z,186*z)
   g.strokeStyle='#eee4cc55';g.lineWidth=.8;g.strokeRect(x,y,350*z,186*z)
   g.fillStyle='#eee4cc';g.font=(small?9:11)+'px Plex, monospace';g.fillText('CANARIAS',x+2,y-6)
@@ -3277,6 +3326,7 @@ if(!reduce.matches)all('article').forEach(e=>{e.classList.add('waiting');observe
     rain=document.querySelector('#rain'), step=document.querySelector('#sceneStep');
   const scenarios=[[["Bus", {"Bus": 12, "Bike": 18, "Metro": 21}], ["Bus", {"Bus": 13, "Bike": 18, "Metro": 21}], ["Bus", {"Bus": 14, "Bike": 18, "Metro": 21}], ["Bus", {"Bus": 15, "Bike": 18, "Metro": 21}], ["Bus", {"Bus": 16, "Bike": 18, "Metro": 21}], ["Bus", {"Bus": 17, "Bike": 18, "Metro": 21}], ["Bus", {"Bus": 18, "Bike": 18, "Metro": 21}], ["Bike", {"Bus": 19, "Bike": 18, "Metro": 21}], ["Bike", {"Bus": 20, "Bike": 18, "Metro": 21}], ["Bike", {"Bus": 21, "Bike": 18, "Metro": 21}], ["Bike", {"Bus": 22, "Bike": 18, "Metro": 21}], ["Bike", {"Bus": 23, "Bike": 18, "Metro": 21}], ["Bike", {"Bus": 24, "Bike": 18, "Metro": 21}], ["Bike", {"Bus": 25, "Bike": 18, "Metro": 21}], ["Bike", {"Bus": 26, "Bike": 18, "Metro": 21}], ["Bike", {"Bus": 27, "Bike": 18, "Metro": 21}]], [["Bus", {"Bus": 12, "Bike": 24, "Metro": 21}], ["Bus", {"Bus": 13, "Bike": 24, "Metro": 21}], ["Bus", {"Bus": 14, "Bike": 24, "Metro": 21}], ["Bus", {"Bus": 15, "Bike": 24, "Metro": 21}], ["Bus", {"Bus": 16, "Bike": 24, "Metro": 21}], ["Bus", {"Bus": 17, "Bike": 24, "Metro": 21}], ["Bus", {"Bus": 18, "Bike": 24, "Metro": 21}], ["Bus", {"Bus": 19, "Bike": 24, "Metro": 21}], ["Bus", {"Bus": 20, "Bike": 24, "Metro": 21}], ["Bus", {"Bus": 21, "Bike": 24, "Metro": 21}], ["Metro", {"Bus": 22, "Bike": 24, "Metro": 21}], ["Metro", {"Bus": 23, "Bike": 24, "Metro": 21}], ["Metro", {"Bus": 24, "Bike": 24, "Metro": 21}], ["Metro", {"Bus": 25, "Bike": 24, "Metro": 21}], ["Metro", {"Bus": 26, "Bike": 24, "Metro": 21}], ["Metro", {"Bus": 27, "Bike": 24, "Metro": 21}]]];
   const modes=['Bus','Bike','Metro'];
+  const modeName={Bus:'Bus',Bike:'Bike',Metro:'Metro'};
   let blend=0, selected=[], times={}, page=-1;
   const clamp=x=>Math.min(1,Math.max(0,x));
   const ease=x=>x*x*(3-2*x);
@@ -3288,7 +3338,7 @@ if(!reduce.matches)all('article').forEach(e=>{e.classList.add('waiting');observe
     document.querySelector('#waitValue').textContent=wait;
     document.querySelector('#minuteLabel').textContent=wait+' min';
     document.querySelector('#weather').textContent=rain.checked?'True':'False';
-    document.querySelector('#winner').textContent='→ '+selected.join(' + ')+' · '+times[best]+' min'+(selected.length>1?' (tie)':' · fastest');
+    document.querySelector('#winner').textContent='→ '+selected.map(mode => modeName[mode]).join(' + ')+' · '+times[best]+' min'+(selected.length>1?' (tie)':' · fastest');
     slider.setAttribute('aria-valuetext',wait+' minutes');
     paint();
   }
@@ -3325,7 +3375,7 @@ if(!reduce.matches)all('article').forEach(e=>{e.classList.add('waiting');observe
       const [x,y]=point(.5,r,G);
       ctx.font=(small?'11px':'14px')+' Plex, monospace';ctx.textAlign='center';
       ctx.fillStyle=on?'#ffad80':'#f1ede4';
-      ctx.fillText(mode+' · '+times[mode]+' min',x,y-(small?10:16));
+      ctx.fillText(modeName[mode]+' · '+times[mode]+' min',x,y-(small?10:16));
     }
     for(const [x,name] of [[x0,'Home'],[x0+w,'Work']]){
       const y=y0+h/2;
@@ -3474,5 +3524,27 @@ if(!reduce.matches)all('article').forEach(e=>{e.classList.add('waiting');observe
   scrollWaves();
   resize();
   sync();
+})();
+
+;(() => {
+  const link = document.querySelector('.other-language');
+  const destination = link.getAttribute('href');
+  const sections = [...document.querySelectorAll('main section[id], main .opening, footer[id]')];
+
+  function synchronizeLanguageLink() {
+    const linkedSection = document.getElementById(location.hash.slice(1));
+    const pageSection = sections.filter(section => !section.closest('[hidden], details:not([open])')
+      && section.getBoundingClientRect().top <= innerHeight / 3).at(-1);
+    const sectionId = pageSection?.id;
+    const targetIsVisible = linkedSection && linkedSection.getBoundingClientRect().top < innerHeight
+      && linkedSection.getBoundingClientRect().bottom > 0;
+    const hash = targetIsVisible ? location.hash : sectionId ? '#' + sectionId : location.hash;
+    link.setAttribute('href', destination + hash);
+  }
+
+  window.addEventListener('scroll', synchronizeLanguageLink, { passive: true });
+  window.addEventListener('hashchange', synchronizeLanguageLink);
+  link.addEventListener('click', synchronizeLanguageLink);
+  synchronizeLanguageLink();
 })();
 </script></body></html>

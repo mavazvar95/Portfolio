@@ -1,0 +1,41 @@
+.languages {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.languages a,
+.languages span {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 44px;
+}
+
+.languages [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+header .languages a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+#nav + .languages {
+  margin-inline-start: 10px;
+}
+
+@media (max-width: 450px) {
+  header .quickSocial {
+    margin-inline-end: 10px;
+    padding-inline: 9px;
+  }
+
+  #nav + .languages {
+    margin-inline-start: 6px;
+  }
+}

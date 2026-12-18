@@ -16,8 +16,8 @@ function render(){
  if(i!==sceneIndex){
  sceneIndex=i
  panels.forEach((p,k)=>{p.inert=k!==i;p.classList.toggle('active',k===i);buttons[k].setAttribute('aria-pressed',i===k)})
- $('#nextscene em').textContent=i===3?'Results':'Next chapter'
- $('#rangelegend').textContent=i===3?'350 km range':'250 km range'
+ $('#nextscene em').textContent=i===3?'[[t:Results]]':'[[t:Next chapter]]'
+ $('#rangelegend').textContent=i===3?'[[t:350 km range]]':'[[t:250 km range]]'
  $('.old').hidden=i!==3
  }
  $('.track i').style.width=step/3*100+'%'
@@ -55,7 +55,7 @@ function render(){
   const x=X(815),y=Y(748)
   g.globalCompositeOperation='source-over'
   g.fillStyle='#111416';g.fillRect(x,y,350*z,186*z)
-  g.globalCompositeOperation='screen' 
+  g.globalCompositeOperation='screen'
   g.drawImage(canary,x,y,350*z,186*z)
   g.strokeStyle='#eee4cc55';g.lineWidth=.8;g.strokeRect(x,y,350*z,186*z)
   g.fillStyle='#eee4cc';g.font=(small?9:11)+'px Plex, monospace';g.fillText('CANARIAS',x+2,y-6)

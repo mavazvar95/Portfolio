@@ -1,12 +1,12 @@
 const menuEl=document.querySelector('#menu'),navEl=document.querySelector('nav');
 function toggle(open){
- navEl.classList.toggle('open',open);menuEl.setAttribute('aria-expanded',open);menuEl.textContent=open?'Close ×':'Menu +'
+ navEl.classList.toggle('open',open);menuEl.setAttribute('aria-expanded',open);menuEl.textContent=open?'[[t:Close ×]]':'[[t:Menu +]]'
 }
 menuEl.onclick=()=>toggle(!navEl.classList.contains('open'))
 navEl.onclick=()=>toggle(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl.classList.contains('open')){toggle(false);menuEl.focus()}})
 document.querySelector('header').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))toggle(false)}
-const links=[...navEl.querySelectorAll('a[href^="#"]')],sections=[...document.querySelectorAll('section[id],footer')]
+const links=[...navEl.querySelectorAll('a[href^="#"]')],sections=[...document.querySelectorAll('section[id]:not(#traffic-twin,#street-level),footer')]
 function locationMark(){
  const id=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3?'contact':sections.filter(e=>e.getBoundingClientRect().top<=innerHeight*.32).at(-1)?.id
  for(const a of links)if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
@@ -28,19 +28,19 @@ buttons('#filters', (button, index) => {
   card.hidden = index !== 0 && card.dataset.group !== button.textContent
   visible += Number(!card.hidden)
  }
- workCount.textContent = visible === 1 ? '1 project' : `${visible} projects`
+ workCount.textContent = visible === 1 ? '[[t:1 project]]' : `[[t:${visible} projects]]`
 })
 const trips=@@trips
 buttons('#ranges',b=>{
  const key=parseInt(b.textContent),legs=trips[key]
  document.querySelector('#towns').textContent=key===250?'Bembibre → Arévalo → Tembleque → Jaén':'La Bañeza → Valdemoro → Valdepeñas'
- document.querySelector('#result').textContent=key+' km of usable range · '+(legs.length-1)+' stops'
+ document.querySelector('#result').textContent=key+'[[t: km of usable range · ]]'+(legs.length-1)+'[[t: stops]]'
  all('.bar').forEach((row,i)=>{
   row.hidden=!legs[i]
   if(!row.hidden){
    row.classList.toggle('longest',legs[i]===Math.max(...legs))
    row.querySelector('i').style.width=legs[i]/3.5+'%'
-   row.lastElementChild.textContent=legs[i].toFixed(1)+' km'
+   row.lastElementChild.textContent=legs[i].toLocaleString(document.documentElement.lang,{minimumFractionDigits:1,maximumFractionDigits:1})+' km'
   }
  })
 })

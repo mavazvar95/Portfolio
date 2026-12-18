@@ -306,18 +306,18 @@
     ctx.globalAlpha = 1;
     if (spread > 0.67) {
       const label = [
-        "FLOWS",
-        "BRIDGE",
-        "PIPELINE",
-        "PARCELS",
-        "COUNTS",
-        "CLASSIFIER",
+        "[[t:FLOWS]]",
+        "[[t:BRIDGE]]",
+        "[[t:PIPELINE]]",
+        "[[t:PARCELS]]",
+        "[[t:COUNTS]]",
+        "[[t:CLASSIFIER]]",
       ][current];
       ctx.font = "12px Plex, monospace";
       for (let [idx, txt, Z, dx, dy] of [
         [2, label, top, -280, -245],
-        [1, "BLOCKS", middle, 282, -83],
-        [0, "TERRAIN", base, -280, 166],
+        [1, "[[t:BLOCKS]]", middle, 282, -83],
+        [0, "[[t:TERRAIN]]", base, -280, 166],
       ]) {
         let p = pos(dx < 0 ? -4.5 : 4.5, dx < 0 ? 2.8 : -2.8, Z),
           qual = idx === hi ? orange : "#b4b5ad";
@@ -368,13 +368,13 @@
     canvas.setAttribute(
       "aria-label",
       [
-        "Illustrative trip flows",
-        "Bridge deck and towers",
-        "Data pipeline",
-        "Land parcels",
-        "Data columns",
-        "Classification network",
-      ][i] + " above city blocks and terrain",
+        "[[t:Illustrative trip flows]]",
+        "[[t:Bridge deck and towers]]",
+        "[[t:Data pipeline]]",
+        "[[t:Land parcels]]",
+        "[[t:Data columns]]",
+        "[[t:Classification network]]",
+      ][i] + "[[t: above city blocks and terrain]]",
     );
     choices.forEach((b, k) => {
       b.setAttribute("aria-pressed", k === i);
@@ -405,8 +405,8 @@
     reveal = 1;
     toggle.setAttribute("aria-pressed", opened);
     toggle.lastElementChild.textContent = opened
-      ? "Merge layers"
-      : "Separate layers";
+      ? "[[t:Merge layers]]"
+      : "[[t:Separate layers]]";
     queue();
   };
   canvas.onpointermove = (e) => {
