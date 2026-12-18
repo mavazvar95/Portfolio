@@ -208,8 +208,7 @@ canvas,
 .kicker,
 .meta,
 output,
-.when,
-.num {
+.when {
   font:
     12px/1.5 Plex,
     monospace;
@@ -351,6 +350,16 @@ h2 {
   border-radius: var(--radius);
   font-weight: 600;
 }
+#filters {
+  margin-bottom: 12px;
+}
+#filters button {
+  min-height: 44px;
+}
+#work-count {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
 #filters button[aria-pressed="true"] {
   color: white;
   background: var(--ink);
@@ -393,13 +402,14 @@ article:nth-child(4n) {
 .art:focus svg {
   transform: scale(1.055);
 }
-.num {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 5px 10px;
-  background: var(--ink);
-  color: white;
+.project-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 18px 0 8px;
+}
+.project-meta strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 .meta {
   color: var(--muted);

@@ -18,9 +18,17 @@ function buttons(id,onChange){
  const list=all(id+' button')
  list.forEach((b,i)=>b.onclick=()=>{list.forEach(e=>e.setAttribute('aria-pressed',e===b));onChange(b,i)})
 }
-buttons('#filters',(b,i)=>{
- document.querySelector('.projects').classList.toggle('filtered',!!i)
- for(const card of all('article'))card.hidden=i!==0&&card.dataset.group!==b.textContent
+const workProjects = document.querySelector('#work-projects')
+const workCards = [...workProjects.querySelectorAll('article')]
+const workCount = document.querySelector('#work-count')
+buttons('#filters', (button, index) => {
+ workProjects.classList.toggle('filtered', index !== 0)
+ let visible = 0
+ for (const card of workCards) {
+  card.hidden = index !== 0 && card.dataset.group !== button.textContent
+  visible += Number(!card.hidden)
+ }
+ workCount.textContent = visible === 1 ? '1 project' : `${visible} projects`
 })
 const trips=@@trips
 buttons('#ranges',b=>{

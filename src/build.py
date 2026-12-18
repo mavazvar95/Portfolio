@@ -49,7 +49,7 @@ def art(kind):
  return a+'</svg>'
 def card(i,data):
  cat,title,desc,tech,href,kind,detail=map(esc,data)
- return f'''<article data-group="{cat}"><a class="art" href="{href}" aria-label="MV / {i+1:02} · Open {title}">{art(kind)}<span class="num">MV / {i+1:02}</span></a><div class="meta">{cat} · {tech}</div><h3>{title}</h3><p>{desc}</p><div class="caseRow"><button class="caseOpen" data-open="{i}" aria-label="Project notes for {title}">Project notes</button><a class="text" href="{href}">Open {'notebook' if 'ipynb' in href else 'project'} ↗</a></div></article>'''
+ return f'''<article data-group="{cat}"><a class="art" href="{href}" aria-label="Open {title}">{art(kind)}</a><div class="project-meta"><strong>{cat}</strong> · {tech}</div><h3>{title}</h3><p>{desc}</p><div class="caseRow"><button class="caseOpen" data-open="{i}" aria-label="Project notes for {title}">Project notes</button><a class="text" href="{href}">Open {'notebook' if 'ipynb' in href else 'project'} ↗</a></div></article>'''
 def panel(i,t,d,body,tools,linked,k):
  buttons=''.join(f'<button data-link="{j}">{esc(disciplines[j][0])}</button>' for j in linked)
  return f'''<div class="skill" tabindex="-1"><div class="micro accent">0{i+1} / {esc(t)}</div><h3>{esc(d)}</h3><p>{esc(body)}</p><p class="tools">{esc(tools)}</p><div class="linked"><span class="micro">Connects with</span>{buttons}</div><button class="evidence" data-open="{k}">{esc(projects[k][1])}</button></div>'''
@@ -79,7 +79,8 @@ Path('docs/commute.py').write_text(read('commute.py'))
 from commute import commute
 scenarios=[[commute(wait,rain) for wait in range(16)] for rain in [False,True]]
 data=dict(scenarios=json.dumps(scenarios),source=url('commute.py','text/plain'),italic=url('italic.woff','font/woff'),roads=url('roads.webp','image/webp'),canary=url('canary.webp','image/webp'),journey=read('journey.html'),relief=url('relief.webp','image/webp'),geo=read('spain.json'),icon="data:image/svg+xml;base64,"+base64.b64encode(read("icono.svg").encode()).decode(),logo=logo,linkedin=linkedin,github=github,gallery=gallery,atlas=projects[0][4],expertise=read('expertise.html'),styles=read('style.css')+read('journey.css')+read('expertise.css')+read('waves.css'),script=read('ui.js')+'\n'+read('city.js')+'\n;'+read('journey.js')+'\n;'+read('expertise.js')+'\n;'+read('waves.js'),trips=json.dumps(trips),sans=url('manrope.woff2','font/woff2'),mono=url('mono.woff2','font/woff2'),
- filters=''.join(f'<button aria-pressed="{str(i==0).lower()}">{esc(t)}</button>' for i,t in enumerate(tags)),
+ workCount=str(len(projects)),
+ filters=''.join(f'<button type="button" aria-controls="work-projects" aria-pressed="{str(i==0).lower()}">{esc(t)}</button>' for i,t in enumerate(tags)),
  projects=''.join(card(i,p) for i,p in enumerate(projects)),
  modes=''.join(f'<button data-disciplinary="{i}" aria-pressed="{str(not i).lower()}"><span>0{i+1}</span>{esc(x[0])}</button>' for i,x in enumerate(disciplines)),
  panels=''.join(panel(i,*d) for i,d in enumerate(disciplines)),
