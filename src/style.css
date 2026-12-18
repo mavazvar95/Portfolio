@@ -508,17 +508,32 @@ details[open] summary:after {
 .when {
   font-size: 12px;
 }
-.jobs summary:before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  position: absolute;
-  transform: translateX(-18px);
-  opacity: 0;
+.jobs {
+  position: relative;
+  padding-inline-start: 20px;
 }
-.jobs details[open] summary:before {
-  opacity: 1;
+.jobs::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 4px;
+  border-inline-start: 1px solid #aeb8b8;
+}
+.jobs summary::before {
+  content: "";
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #879495;
+  border-radius: 50%;
+  background: var(--paper);
+  position: absolute;
+  transform: translateX(-20px);
+}
+.jobs details[open] summary::before {
+  background: var(--accent);
+  border-color: #9c381e;
+  box-shadow: 0 0 0 3px #ff60261e;
 }
 #ranges {
   margin: 25px 0 18px;
@@ -751,11 +766,6 @@ footer .lablinks a:last-child {
   #filters button {
     font-size: 12px;
     padding: 10px;
-  }
-  .jobs summary:before {
-    transform: translateX(-13px);
-    width: 6px;
-    height: 6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

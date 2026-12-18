@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 
 from content import aimsun_work
+from network_art import featured_diagram
 from localize import language_links, language_metadata, localize, translate
 
 
@@ -63,7 +64,7 @@ FEATURED = [
 def render_featured(language):
     return '\n'.join(
         f'''<a href="#{slug}" class="feature feature-{style}">
-          <span class="feature-visual" aria-hidden="true"><i></i><i></i><i></i></span>
+          {featured_diagram(style)}
           <span class="feature-role">{escape(translate(role, language))}</span>
           <strong>{escape(translate(title, language))}</strong>
           <span>{escape(translate(description, language))}</span>
@@ -115,7 +116,7 @@ def write_professional_page(language, output):
     page = re.sub(r'@@(\w+)', lambda match: replacements[match[1]], page)
     (output / filename).write_text(page)
     if language == 'en':
-        css = Path('src/professional.css').read_text() + Path('src/language.css').read_text()
+        css = '\n'.join(Path('src', name).read_text() for name in ('professional.css', 'language.css', 'network-art.css'))
         Path('docs/professional.css').write_text(css)
     script = localize(Path('src/professional.js').read_text(), language)
     Path('docs', replacements['professionalJs'].removeprefix('../')).write_text(

@@ -323,10 +323,17 @@
           qual = idx === hi ? orange : "#b4b5ad";
         let sign = Math.sign(dx);
         line([p, [dx - sign * 78, dy], [dx, dy]], qual, 0.8);
-        disc(...p, 3, qual);
+        disc(...p, 5, "#171d20");
+        disc(...p, 2.8, qual);
+        const labelWidth = ctx.measureText(txt).width + 14;
+        const left = dx < 0 ? dx - 7 : dx - labelWidth + 7;
+        ctx.fillStyle = "#191f22";
+        ctx.fillRect(left, dy - 24, labelWidth, 20);
+        ctx.strokeStyle = idx === hi ? orange : "#465256";
+        ctx.strokeRect(left, dy - 24, labelWidth, 20);
         ctx.fillStyle = qual;
         ctx.textAlign = dx < 0 ? "left" : "right";
-        ctx.fillText(txt, dx, dy - 8);
+        ctx.fillText(txt, dx, dy - 10);
       }
     }
   }

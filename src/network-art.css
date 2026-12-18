@@ -1,0 +1,33 @@
+.network-art {
+  --network-muted: #576469;
+  --network-reference: #819092;
+  --network-accent: #ff794b;
+  --network-light: #ffe4d5;
+  --network-ground: #181d20;
+}
+.network-art path.network-minor,
+.network-art path.network-alternate,
+.network-art .network-route,
+.network-art .network-halo,
+.network-art .network-signal {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.network-art .network-minor { stroke: var(--network-muted); stroke-width: 1.5; }
+.network-art .network-alternate { stroke: var(--network-reference); stroke-width: 1.8; stroke-dasharray: 6 6; }
+.network-art .network-halo { stroke: var(--network-accent); stroke-width: 10; opacity: .14; }
+.network-art .network-route { stroke: var(--network-accent); stroke-width: 3.8; }
+.network-art .network-node { fill: var(--network-light); stroke: var(--network-accent); stroke-width: 2.5; }
+.network-art .network-signal { stroke: var(--network-light); stroke-width: 3; stroke-dasharray: 3 97; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .feature:is(:hover, :focus-visible) .network-signal {
+    opacity: 1;
+    animation: network-signal-travel 1.8s ease-out both;
+  }
+}
+@keyframes network-signal-travel {
+  from { stroke-dashoffset: 3; }
+  to { stroke-dashoffset: -100; }
+}
+.network-art .bike-grid { opacity: .63; }

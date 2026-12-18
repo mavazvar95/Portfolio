@@ -3,6 +3,7 @@ import random,math,json,base64,re
 from html import escape as esc
 from content import *
 from professional import write_professional_page
+from network_art import network_nodes
 from localize import language_links, language_metadata, localize, translate
 src=Path('src')
 def read(f):return (src/f).read_text()
@@ -11,14 +12,15 @@ logo=read('logo.svg')
 orange='#ff6026'
 def art(kind):
  r=random.Random(123)
- a='<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+ a='<svg class="network-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
  def dot(x,y,r,c):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
  if kind=='route':
   coords=json.loads(read('spain.json'))['routes'][0]['250']
   a+='<image href="@@relief" x="0" y="-120" width="640" height="542.37"/>'
+  a+='<rect width="640" height="360" fill="#192329" opacity=".27"/>'
   pts=' '.join(f'{(x+80)*.542:.1f},{y*.542-120:.1f}' for x,y in coords['path'])
-  a+=f'<polyline points="{pts}" stroke="{orange}" stroke-width="4" fill="none"/>'
-  for x,y,*_ in coords['stops']:a+=dot(round((x+80)*.542),round(y*.542-120),6,'white')+dot(round((x+80)*.542),round(y*.542-120),3,orange)
+  a+=f'<polyline class="network-halo" points="{pts}"/><polyline class="network-route" points="{pts}"/>'
+  a+=network_nodes([(round((x+80)*.542), round(y*.542-120)) for x,y,*_ in coords['stops']])
  elif kind=='schematic':
   for k in range(55):
    pts=' '.join(f'{x},{round(160+math.sin(x/110)*77+math.cos(x/60+k*.042)*48+(k-25)*8)}' for x in range(-10,660,10))
@@ -26,14 +28,26 @@ def art(kind):
   a+=f'<path d="M0 320L120 245 215 260 296 151 410 108 495 132 640 30" stroke="{orange}" stroke-width="6" fill="none"/>'
   for x,y in [(120,245),(215,260),(296,151),(410,108),(495,132)]:a+=dot(x,y,10,'white')+dot(x,y,5,orange)
  elif kind=='blocks':
-  a+='<rect width="640" height="360" fill="#dbdad2"/><g transform="rotate(-32 320 180)">'
+  a+='<rect width="640" height="360" fill="#20282c"/><g transform="rotate(-32 320 180)">'
   for x in range(-40,710,80):
    for y in range(-220,610,80):
-    z=r.randrange(9,24);fill=orange if x==280 and y==100 else '#262725'
-    a+=f'<path transform="translate({x} {y})" fill="{fill}" fill-rule="evenodd" d="M10 0H60L70 10V60L60 70H10L0 60V10Z M{z} {z}H{70-z}V{70-z}H{z}Z"/>'
+    z=r.randrange(9,24)
+    a+=f'<path transform="translate({x} {y})" fill="#343f43" stroke="#647379" stroke-width="1" fill-rule="evenodd" d="M10 0H60L70 10V60L60 70H10L0 60V10Z M{z} {z}H{70-z}V{70-z}H{z}Z"/>'
+    if (x,y) in {(280,180),(360,180),(360,100)}:
+     a+=f'<rect x="{x+z}" y="{y+z}" width="{70-2*z}" height="{70-2*z}" fill="#ff794b" fill-opacity=".26" stroke="#ff794b" stroke-width="2"/>'
   a+='</g>'
  elif kind=='arcs':
-  for k in range(95):a+=f'<path fill="none" stroke="{orange if k%4==0 else "#deded9"}" opacity=".6" d="M{r.randrange(-90,300)} 380 Q{r.randrange(180,500)} {-r.randrange(300)} {r.randrange(380,780)} 380"/>'
+  a+='<rect width="640" height="360" fill="#1c252a"/><g class="bike-grid" transform="rotate(-25 320 180)">'
+  for x in range(-100,800,48):
+   a+=f'<path class="network-minor" d="M{x} -190V540"/>'
+  for y in range(-155,550,33):
+   a+=f'<path class="network-minor" d="M-100 {y}H800"/>'
+  a+='</g>'
+  for d in ['M133 265 Q213 101 321 149 T525 101', 'M199 297 Q211 59 387 90', 'M133 265 Q312 363 525 101']:
+   a+=f'<path class="network-alternate" d="{d}"/>'
+  for d in ['M133 265 Q301 198 387 90', 'M199 297 Q330 132 525 101']:
+   a+=f'<path class="network-halo" d="{d}"/><path class="network-route" d="{d}"/>'
+  a+=network_nodes([(133,265),(199,297),(321,149),(387,90),(525,101)], 7)
  elif kind=='sun':
   a+='<rect width="640" height="360" fill="#e7e4dc"/>'+dot(410,120,87,orange)
   for x in range(0,660,27):
@@ -108,7 +122,7 @@ media = {
  'sans': ('manrope.woff2', 'font/woff2'),
  'mono': ('mono.woff2', 'font/woff2'),
 }
-styles = '\n'.join(read(name) for name in ('style.css', 'journey.css', 'expertise.css', 'waves.css', 'language.css'))
+styles = '\n'.join(read(name) for name in ('style.css', 'journey.css', 'expertise.css', 'waves.css', 'language.css', 'network-art.css'))
 scripts = ('ui.js', 'city.js', 'journey.js', 'expertise.js', 'waves.js', 'traffic-flow.js', 'language.js')
 arrow='<svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg>'
 
