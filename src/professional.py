@@ -61,6 +61,7 @@ FEATURED = [
 def render_featured():
     return '\n'.join(
         f'''<a href="#{slug}" class="feature feature-{style}">
+          <span class="feature-visual" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="feature-role">{escape(role)}</span>
           <strong>{escape(title)}</strong>
           <span>{escape(description)}</span>
